@@ -44,19 +44,40 @@ terminate called without an active exception
 [1]    27979 IOT instruction (core dumped)  ./a.out
 ```
 
-## [indexing](indexing)  
-`#include <veg/util/index.hpp>`  
-defines `isize` constant indexing types `Fix<N>`, a dynamic one `Dyn`, and provides user defined literals for creating them. (e.g., `1_v => Dyn{1}`, `2_c => Fix<2>{}`)
-the compile-time constants are used for index accessing in `Tuple` and `Uwunion`
+## [compare](compare)
+`#include <veg/util/compare.hpp>`  
+todo!()
 
 ## [dbg](dbg)
 `#include <veg/util/dbg.hpp>`  
 provides a function for pretty debug printing of various classes. supports primitives `veg`'s vocabulary types, also allows for customization in order to support user defined types. also interoperates with reflection
 
-## [compare](compare)
-`#include <veg/util/compare.hpp>`  
+## [fn dyn](fn_dyn)
+`#include <veg/fn_dyn.hpp>`  
 todo!()
 
+## [functional](functional)
+todo!()
+
+## [indexing](indexing)  
+`#include <veg/util/index.hpp>`  
+defines `isize` constant indexing types `Fix<N>`, a dynamic one `Dyn`, and provides user defined literals for creating them. (e.g., `1_v => Dyn{1}`, `2_c => Fix<2>{}`)
+the compile-time constants are used for index accessing in `Tuple` and `Uwunion`
+
+## [memory](memory)
+todo!()
+
+## [option](option)
+`#include <veg/option.hpp>`  
+todo!()
+
+## [ref](ref)
+`#include <veg/ref.hpp>`  
+todo!()
+
+## [slice](slice)
+`#include <veg/slice.hpp>`  
+todo!()
 
 ## [tuple](tuple)  
 `#include <veg/tuple.hpp>`  
@@ -93,25 +114,3 @@ auto main() -> int {
   t[0_c]; // inactive member access is a runtime error
 }
 ```
-
-## [option](option)
-`#include <veg/option.hpp>`  
-todo!()
-
-## [ref](ref)
-`#include <veg/ref.hpp>`  
-todo!()
-
-## [slice](slice)
-`#include <veg/slice.hpp>`  
-todo!()
-
-## [fn dyn](fn_dyn)
-`#include <veg/fn_dyn.hpp>`  
-todo!()
-
-## [memory](memory)
-todo!()
-
-## [functional](functional)
-todo!()
