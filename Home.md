@@ -11,10 +11,6 @@
  - api stability (until 1.0)
  - compatibility with standard library beyond what is provided for other types. i'm not opposed to the idea, it's just a bunch of work
 
-## [type traits](type_traits)
-`#include <veg/type_traits/...>`  
-concept-like type traits
-
 ## [assert](assert)
 `#include <veg/util/assert.hpp>`  
 provides pretty assertion macros that do basic expression decomposition. example:
@@ -94,6 +90,10 @@ auto main() -> int {
   dbg(t); // prints { 13, +3.5000e+00, }
 }
 ```
+
+## [type traits](type_traits)
+`#include <veg/type_traits/...>`  
+concept-like type traits
 
 ## [uwunion](uwunion)
 `#include <veg/uwunion.hpp>`  
