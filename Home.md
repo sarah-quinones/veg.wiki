@@ -1,12 +1,12 @@
 `veg` is a c++ utility library with some commonly used vocabulary types, functional utilities, assertion macros and basic struct reflection.
 
-## goals
+### goals
  - correctness
  - compile time and runtime performance
  - noexcept correctness
  - being sfinae friendly and providing friendly diagnostics
 
-## non-goals
+### non-goals
  - abi stability
  - api stability (until 1.0)
  - compatibility with standard library beyond what is provided for other types. i'm not opposed to the idea, it's just a bunch of work
