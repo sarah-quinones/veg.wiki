@@ -12,7 +12,7 @@
  - compatibility with standard library beyond what is provided for other types. i'm not opposed to the idea, it's just a bunch of work
 
 ## [type traits](type_traits)
-`#include <veg/type_traits/...>`
+`#include <veg/type_traits/...>`  
 concept-like type traits
 
 ## [assert](assert)
@@ -50,11 +50,11 @@ defines `isize` constant indexing types `Fix<N>`, a dynamic one `Dyn`, and provi
 the compile-time constants are used for index accessing in `Tuple` and `Uwunion`
 
 ## [dbg](dbg)
-`#include <veg/util/dbg.hpp>`
+`#include <veg/util/dbg.hpp>`  
 provides a function for pretty debug printing of various classes. supports primitives `veg`'s vocabulary types, also allows for customization in order to support user defined types. also interoperates with reflection
 
 ## [compare](compare)
-`#include <veg/util/compare.hpp>`
+`#include <veg/util/compare.hpp>`  
 todo!()
 
 
@@ -74,9 +74,9 @@ auto main() -> int {
 }
 ```
 
-## [uwunion](uwunion)  
-lightweight(ish) sum type
-`#include <veg/uwunion.hpp>`
+## [uwunion](uwunion)
+`#include <veg/uwunion.hpp>`  
+lightweight(ish) sum type. example:
 
 ```cpp
 #include <veg/uwunion.hpp>
