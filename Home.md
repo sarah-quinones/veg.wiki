@@ -94,6 +94,22 @@ auto main() -> int {
 }
 ```
 
+## [option](option)
+`#include <veg/option.hpp>`  
+todo!()
+
+## [ref](ref)
+`#include <veg/ref.hpp>`  
+todo!()
+
+## [slice](slice)
+`#include <veg/slice.hpp>`  
+todo!()
+
+## [fn dyn](fn_dyn)
+`#include <veg/fn_dyn.hpp>`  
+todo!()
+
 ## [memory](memory)
 todo!()
 
