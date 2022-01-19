@@ -20,18 +20,12 @@ Various types for general-purpose programming.
 # [Utilities](Utilities)
 Utilities for debugging and comparison operations.
 
-## [functional](functional)
-todo!()
+# [Functional](Functional)
+Tools for working with function objects, such as composition, overloading, wrapping a reference, etc.
 
-## [indexing](indexing)  
-`#include <veg/util/index.hpp>`  
-`isize` constant indexing types (`Fix<N>`) and a dynamic one (`Dyn`). As well as user defined literals for creating them (e.g., `1_v => Dyn{1}`, `2_c => Fix<2>{}`).
-The compile-time constants are used for index accessing in `Tuple` and `Uwunion`.
-
-## [memory](memory)
-todo!()
+## [Memory](Memory)
+Tools for low level memory management, as well as `veg`'s allocator interface.
 
 ## [type traits](type_traits)
 `#include <veg/type_traits/...>`  
 Concept-like type traits.
-
