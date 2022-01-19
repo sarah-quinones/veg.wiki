@@ -34,7 +34,7 @@ todo!()
 `#include <veg/util/dbg.hpp>`  
 Pretty debug printing of various classes. Supports primitives as well as `veg`'s vocabulary types. It also allows for customization in order to support user defined types, and provides a reflection-based default implementation.
 
-## [Indexing](Indexing)  
+# [Indexing](Indexing)
 `#include <veg/util/index.hpp>`  
 `isize` constant indexing types (`Fix<N>`) and a dynamic one (`Dyn`). As well as user defined literals for creating them (e.g., `1_v => Dyn{1}`, `2_c => Fix<2>{}`).
 The compile-time constants are used for index accessing in `Tuple` and `Uwunion`.
