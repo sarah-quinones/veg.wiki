@@ -14,7 +14,7 @@
  - constexpr heap allocations
  - full c++11 constexpr support
 
-# [Vocabulary types](vocabulary)
+# [Vocabulary types](Vocabulary-types)
 Various types for general-purpose programming.
 
 # [Utilities](utilities)
