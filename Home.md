@@ -17,12 +17,8 @@
 # [Vocabulary types](Vocabulary-types)
 Various types for general-purpose programming.
 
-# [Utilities](utilities)
+# [Utilities](Utilities)
 Utilities for debugging and comparison operations.
-
-## [fn dyn](fn_dyn)
-`#include <veg/fn_dyn.hpp>`  
-todo!()
 
 ## [functional](functional)
 todo!()
