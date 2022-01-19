@@ -13,7 +13,7 @@
 
 ## [assert](assert)
 `#include <veg/util/assert.hpp>`  
-Provides pretty assertion macros that do basic expression decomposition. Example:
+Pretty assertion macros that do basic expression decomposition. Example:
 ```cpp
 #include <veg/util/assert.hpp>
 
@@ -46,7 +46,7 @@ todo!()
 
 ## [dbg](dbg)
 `#include <veg/util/dbg.hpp>`  
-Provides a function for pretty debug printing of various classes. Supports primitives as well as `veg`'s vocabulary types. It also allows for customization in order to support user defined types, and provides a reflection-based default implementation.
+Pretty debug printing of various classes. Supports primitives as well as `veg`'s vocabulary types. It also allows for customization in order to support user defined types, and provides a reflection-based default implementation.
 
 ## [fn dyn](fn_dyn)
 `#include <veg/fn_dyn.hpp>`  
@@ -57,8 +57,8 @@ todo!()
 
 ## [indexing](indexing)  
 `#include <veg/util/index.hpp>`  
-Defines `isize` constant indexing types (`Fix<N>`) and a dynamic one (`Dyn`). Also provides user defined literals for creating them (e.g., `1_v => Dyn{1}`, `2_c => Fix<2>{}`).
-The compile-time constants are used for index accessing in `Tuple` and `Uwunion`
+`isize` constant indexing types (`Fix<N>`) and a dynamic one (`Dyn`). As well as user defined literals for creating them (e.g., `1_v => Dyn{1}`, `2_c => Fix<2>{}`).
+The compile-time constants are used for index accessing in `Tuple` and `Uwunion`.
 
 ## [memory](memory)
 todo!()
