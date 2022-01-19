@@ -17,7 +17,7 @@
 # [Vocabulary types](vocabulary)
 Various types for general-purpose programming.
 
-## [Utilities](utilities)
+# [Utilities](utilities)
 Utilities for debugging and comparison operations.
 
 ## [fn dyn](fn_dyn)
