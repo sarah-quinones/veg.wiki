@@ -1,19 +1,19 @@
-## [Box](box)
+# [Box](box)
 A pointer type for heap allocation.
 
-## [Option](option)
+# [Option](option)
 `#include <veg/option.hpp>`  
 A type that may either hold a value or not.
 
-## [Ref/RefMut](ref)
+# [Ref/RefMut](ref)
 `#include <veg/ref.hpp>`  
 Lightweight wrapper around pointers (to const or mutable data) that ensures it can't be null. Has value semantics rather than reference semantics.
 
-## [Slice/SliceMut](slice)
+# [Slice/SliceMut](slice)
 `#include <veg/slice.hpp>`  
 Lightweight wrapper around pointer (to const or mutable data) + size of a contiguous range.
 
-## [Tuple](tuple)  
+# [Tuple](tuple)  
 `#include <veg/tuple.hpp>`  
 Lightweight product type. Supports structured bindings.  
 Example:  
@@ -29,7 +29,7 @@ auto main() -> int {
 }
 ```
 
-## [Uwunion](uwunion)
+# [Uwunion](uwunion)
 `#include <veg/uwunion.hpp>`  
 Lightweight(ish) sum type.  
 Example:
@@ -49,5 +49,5 @@ auto main() -> int {
 }
 ```
 
-## [Vec](vec)
+# [Vec](vec)
 Contiguous container type, supports the use of custom allocators through `veg`'s allocator interface.
