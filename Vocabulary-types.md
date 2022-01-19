@@ -1,6 +1,10 @@
 # [Box](box)
 A pointer type for heap allocation.
 
+## [Fn Dyn](Fn-Dyn)
+`#include <veg/fn_dyn.hpp>`  
+Type-erased function view and owning types.
+
 # [Option](option)
 `#include <veg/option.hpp>`  
 A type that may either hold a value or not.
