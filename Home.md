@@ -1,19 +1,19 @@
 `veg` is a c++ utility library with some commonly used vocabulary types, functional utilities, assertion macros and basic struct reflection.
 
-### goals
+### Goals
  - correctness
  - compile time and runtime performance
  - noexcept correctness
  - being sfinae friendly and providing friendly diagnostics
 
-### non-goals
+### Non-goals
  - abi stability
  - api stability (until 1.0)
  - compatibility with standard library beyond what is provided for other types. i'm not opposed to the idea, it's just a bunch of work
 
 ## [assert](assert)
 `#include <veg/util/assert.hpp>`  
-provides pretty assertion macros that do basic expression decomposition. example:
+Provides pretty assertion macros that do basic expression decomposition. Example:
 ```cpp
 #include <veg/util/assert.hpp>
 
@@ -23,8 +23,8 @@ int main() {
   VEG_ASSERT(x == y);
 }
 ```
-displays this error message (function parsing currently only supported on recent versions of clang and gcc, and doesn't handle all the cases correctly)
-![image of error message in terminal (text version provided below)](https://user-images.githubusercontent.com/40109184/150032652-eeb0cf3f-279f-480b-aa9f-89ba6dbdc4c6.png)
+Displays this error message. Note: function parsing is currently only supported on recent versions of clang and gcc, and doesn't handle all the cases correctly.
+![Image of error message in terminal (text version provided below)](https://user-images.githubusercontent.com/40109184/150032652-eeb0cf3f-279f-480b-aa9f-89ba6dbdc4c6.png)
 
 ```
 1 assertion failed
@@ -46,7 +46,7 @@ todo!()
 
 ## [dbg](dbg)
 `#include <veg/util/dbg.hpp>`  
-provides a function for pretty debug printing of various classes. supports primitives `veg`'s vocabulary types, also allows for customization in order to support user defined types. also interoperates with reflection
+Provides a function for pretty debug printing of various classes. Supports primitives as well as `veg`'s vocabulary types. It also allows for customization in order to support user defined types, and provides a reflection-based default implementation.
 
 ## [fn dyn](fn_dyn)
 `#include <veg/fn_dyn.hpp>`  
@@ -57,8 +57,8 @@ todo!()
 
 ## [indexing](indexing)  
 `#include <veg/util/index.hpp>`  
-defines `isize` constant indexing types `Fix<N>`, a dynamic one `Dyn`, and provides user defined literals for creating them. (e.g., `1_v => Dyn{1}`, `2_c => Fix<2>{}`)
-the compile-time constants are used for index accessing in `Tuple` and `Uwunion`
+Defines `isize` constant indexing types (`Fix<N>`) and a dynamic one (`Dyn`). Also provides user defined literals for creating them (e.g., `1_v => Dyn{1}`, `2_c => Fix<2>{}`).
+The compile-time constants are used for index accessing in `Tuple` and `Uwunion`
 
 ## [memory](memory)
 todo!()
@@ -77,8 +77,8 @@ todo!()
 
 ## [tuple](tuple)  
 `#include <veg/tuple.hpp>`  
-lightweight product type. also supports structured bindings  
-example:
+Lightweight product type. Supports structured bindings.  
+Example:  
 ```cpp
 #include <veg/tuple.hpp>
 
@@ -93,12 +93,12 @@ auto main() -> int {
 
 ## [type traits](type_traits)
 `#include <veg/type_traits/...>`  
-concept-like type traits
+Concept-like type traits.
 
 ## [uwunion](uwunion)
 `#include <veg/uwunion.hpp>`  
-lightweight(ish) sum type. example:
-
+Lightweight(ish) sum type.  
+Example:
 ```cpp
 #include <veg/uwunion.hpp>
 
