@@ -5,11 +5,14 @@
  - compile time and runtime performance
  - noexcept correctness
  - being sfinae friendly and providing friendly diagnostics
+ - constexpr support (since c++14)
 
 ### Non-goals
  - abi stability
  - api stability (until 1.0)
  - compatibility with standard library beyond what is provided for other types. i'm not opposed to the idea, it's just a bunch of work
+ - constexpr heap allocations
+ - full c++11 constexpr support
 
 # [Vocabulary types](vocabulary)
 Various types for general-purpose programming.
