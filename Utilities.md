@@ -1,4 +1,4 @@
-# [assert](assert)
+# [Assert](assert)
 `#include <veg/util/assert.hpp>`  
 Pretty assertion macros that do basic expression decomposition. Example:
 ```cpp
@@ -26,10 +26,10 @@ assertion expands to: `2 == 3'
 terminate called without an active exception
 [1]    27979 IOT instruction (core dumped)  ./a.out
 ```
-# [compare](compare)
+# [Compare](compare)
 `#include <veg/util/compare.hpp>`  
 todo!()
 
-# [dbg](dbg)
+# [Debug](dbg)
 `#include <veg/util/dbg.hpp>`  
 Pretty debug printing of various classes. Supports primitives as well as `veg`'s vocabulary types. It also allows for customization in order to support user defined types, and provides a reflection-based default implementation.
