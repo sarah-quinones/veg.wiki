@@ -11,6 +11,9 @@
  - api stability (until 1.0)
  - compatibility with standard library beyond what is provided for other types. i'm not opposed to the idea, it's just a bunch of work
 
+# [Vocabulary types](vocabulary)
+Various types for general-purpose programming.
+
 ## [assert](assert)
 `#include <veg/util/assert.hpp>`  
 Pretty assertion macros that do basic expression decomposition. Example:
@@ -40,6 +43,9 @@ terminate called without an active exception
 [1]    27979 IOT instruction (core dumped)  ./a.out
 ```
 
+## [box](box)
+todo!()
+
 ## [compare](compare)
 `#include <veg/util/compare.hpp>`  
 todo!()
@@ -63,54 +69,7 @@ The compile-time constants are used for index accessing in `Tuple` and `Uwunion`
 ## [memory](memory)
 todo!()
 
-## [option](option)
-`#include <veg/option.hpp>`  
-todo!()
-
-## [ref](ref)
-`#include <veg/ref.hpp>`  
-todo!()
-
-## [slice](slice)
-`#include <veg/slice.hpp>`  
-todo!()
-
-## [tuple](tuple)  
-`#include <veg/tuple.hpp>`  
-Lightweight product type. Supports structured bindings.  
-Example:  
-```cpp
-#include <veg/tuple.hpp>
-
-using namespace veg;
-auto main() -> int {
-  Tuple<int, float> t;
-  t[0_c] = 13;
-  t[1_c] = 3.5F;
-  dbg(t); // prints { 13, +3.5000e+00, }
-}
-```
-
 ## [type traits](type_traits)
 `#include <veg/type_traits/...>`  
 Concept-like type traits.
 
-## [uwunion](uwunion)
-`#include <veg/uwunion.hpp>`  
-Lightweight(ish) sum type.  
-Example:
-```cpp
-#include <veg/uwunion.hpp>
-
-using namespace veg;
-auto main() -> int {
-  Uwunion<int, float> u(0_c, 3); // int is the active member
-  t[0_c] = 13;
-  dbg(t); // prints 13
-
-  t.emplace(1_c, 3.5);
-  dbg(t); // prints +3.5000e+00
-
-  t[0_c]; // inactive member access is a runtime error
-}
-```
