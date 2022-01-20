@@ -43,13 +43,13 @@ Example:
 using namespace veg;
 auto main() -> int {
   Uwunion<int, float> u(0_c, 3); // int is the active member
-  t[0_c] = 13;
-  dbg(t); // prints 13
+  u[0_c] = 13;
+  dbg(u); // prints 13
 
-  t.emplace(1_c, 3.5);
-  dbg(t); // prints +3.5000e+00
+  u.emplace(1_c, 3.5);
+  dbg(u); // prints +3.5000e+00
 
-  t[0_c]; // inactive member access is a runtime error
+  u[0_c]; // inactive member access is a runtime error
 }
 ```
 
