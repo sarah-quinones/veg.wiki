@@ -6,6 +6,7 @@
  - noexcept correctness
  - being sfinae friendly and providing friendly diagnostics
  - constexpr support (since c++14)
+ - exception safety
 
 ### Non-goals
  - abi stability
