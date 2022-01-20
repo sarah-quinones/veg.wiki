@@ -23,9 +23,9 @@ Utilities for debugging and comparison operations.
 # [Functional](Functional)
 Tools for working with function objects, such as composition, overloading, wrapping a reference, etc.
 
-## [Memory](Memory)
+# [Memory](Memory)
 Tools for low level memory management, as well as `veg`'s allocator interface.
 
-## [type traits](type_traits)
+# [type traits](type_traits)
 `#include <veg/type_traits/...>`  
 Concept-like type traits.
