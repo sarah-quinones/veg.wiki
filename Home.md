@@ -26,6 +26,6 @@ Tools for working with function objects, such as composition, overloading, wrapp
 # [Memory](Memory)
 Tools for low level memory management, as well as `veg`'s allocator interface.
 
-# [type traits](type_traits)
+# [Type traits](Type-traits)
 `#include <veg/type_traits/...>`  
 Concept-like type traits.
