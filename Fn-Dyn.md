@@ -12,6 +12,28 @@ struct FnDyn { /*...*/ };
 ```
 This header provides type erased view and owning function types. These may be used with one or more signatures. The owning version takes an allocator as a template parameter.
 
+They take a tuple-ish of function objects (by using the call operator on the result of the indexing operator, i.e., `f[Fix<0>{}](args...)`) that respectively satisfy the given signatures.
+
+Example usage:
+```cpp
+#include <veg/fn_dyn.hpp>
+
+auto main() -> int {
+  using namespace veg;
+
+  auto t = tuplify( //
+      [](int i) { return 2 * i; },
+      [](float f) { return 3 * f; });
+  using FnRef = fn::FnRefDyn<
+      fn::MayThrow<int(int) const&>,
+      fn::MayThrow<float(float) const&>>;
+  FnRef f{from, ref(t)};
+
+  dbg(f(3));    // prints 6
+  dbg(f(6.0F)); // prints 18.0F
+}
+```
+
 # Constraints
 ```cpp
 nothrow_movable<A>
@@ -20,6 +42,7 @@ nothrow_move_assignable<A>
 
 # Interface
 ## Constructors
+### Unsafe raw constructor
 ```cpp
 template <typename... Sigs>
 FnRefDyn<Sigs...>::FnRefDyn(Unsafe /* unsafe */, FromRawParts /* from_raw_parts */, VTable vtable, void* data) noexcept;
