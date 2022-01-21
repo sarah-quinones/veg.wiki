@@ -7,10 +7,10 @@ template <typename... Sigs>
 struct FnRefDyn { /*...*/ };
 template <typename... Sigs>
 struct FnMutDyn { /*...*/ };
-template <typename... Sigs>
+template <typename A, typename... Sigs>
 struct FnDyn { /*...*/ };
 ```
-This header provides type erased view and owning function types. These may be used with one or more signatures.
+This header provides type erased view and owning function types. These may be used with one or more signatures. The owning version takes an allocator as a template parameter.
 
 # Constraints
 ```cpp
