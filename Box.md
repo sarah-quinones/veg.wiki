@@ -184,4 +184,5 @@ Uses the alloc and value constructor and forwards the argument, with a default c
 
 # Traits
 Implements the [`fmt::Debug<Box<T>>`](Debug) trait: prints the contained value.  
-Implements the [`cmp::Ord<Box<T, A0>, Box<U, A1>>`](Compare) trait: compares the contained value. An empty `Box` compares less than a non-empty `Box`.
+Implements the [`cmp::Ord<Box<T, A0>, Box<U, A1>>`](Compare) trait: compares the contained value. An empty `Box` compares less than a non-empty `Box`.  
+Implements the `==` comparison operator.
