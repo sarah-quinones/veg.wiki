@@ -27,6 +27,8 @@ NOTHROW_COPY == (nothrow_copyable<T> && nothrow_copy_assignable<T>) /* in a cont
 ```
 
 # Interface
+`Box` and `BoxIncomplete` share the same constructors and interface, so `BoxIncomplete`'s interface is omitted here for brevity.
+
 ## Destructor
 ```cpp
 template <typename T, typename A>
