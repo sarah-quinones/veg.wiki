@@ -3,18 +3,28 @@
 #include <veg/fn_dyn.hpp>
 ```
 ```cpp
+namespace fn {
+template <bool B, typename T>
+struct NoThrowIf;
+template <typename T>
+using NoThrow = NoThrowIf<true, T>;
+template <typename T>
+using MayThrow = NoThrowIf<false, T>;
+
 template <typename... Sigs>
 struct FnRefDyn { /*...*/ };
 template <typename... Sigs>
 struct FnMutDyn { /*...*/ };
 template <typename A, typename... Sigs>
 struct FnDyn { /*...*/ };
+} // namespace fn
 ```
 This header provides type erased view and owning function types. These may be used with one or more signatures. The owning version takes an allocator as a template parameter.
 
 They take a tuple-ish of function objects (by using the call operator on the result of the indexing operator, i.e., `f[Fix<I>{}](args...)`) that respectively satisfy the given signatures.
 
-A valid signature must be `fn::NoThrowIf<B, auto (Args...) [const&|&|&&] -> Ret>`
+A valid signature must match `fn::NoThrowIf<B, auto (Args...) [const&|&|&&] -> Ret>`.  
+`FnRefDyn` only takes in `const&` signatures, and `FnMutDyn` only takes `const&` and `&` signatures.
 
 Example usage:
 ```cpp
