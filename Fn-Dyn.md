@@ -89,6 +89,9 @@ template <typename FnT, typename T = meta::invoke_result_t<FnT>>
 FnRefDyn<A, Sigs...>::FnRefDyn(InPlace<From> /* inplace[from] */, A alloc, T t) noexcept(nothrow_fn_once<FnT, T> && alloc::nothrow_alloc<T>);
 ```
 Builds the vtable pointer from the corresponding call operations. And holds a pointer to the provided reference, or moves the object into a heap allocation for the owning case.
+***
+### Move constructor
+todo!()
 
 ## Getters
 ```cpp
