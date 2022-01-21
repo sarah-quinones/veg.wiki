@@ -19,7 +19,7 @@ template <typename A, typename... Sigs>
 struct FnDyn { /*...*/ };
 } // namespace fn
 ```
-This header provides type erased view and owning function types. These may be used with one or more signatures. The owning version takes an allocator as a template parameter.
+This header provides type erased view and owning function types. These may be used with one or more signatures. The owning version takes an allocator as a template parameter. The type erased objects hold a pointer to the data, and another one to the vtable of function pointers. They additionally define a type alias `VTable`, which is implementation defined.
 
 They take a tuple-ish of function objects (by using the call operator on the result of the indexing operator, i.e., `f[Fix<I>{}](args...)`) that respectively satisfy the given signatures.
 
@@ -66,3 +66,17 @@ FnMutDyn<Sigs...>::FnMutDyn(Unsafe /* unsafe */, FromRawParts /* from_raw_parts 
 template <typename... Sigs>
 FnDyn<Sigs...>::FnDyn(Unsafe /* unsafe */, FromRawParts /* from_raw_parts */, A alloc, VTable vtable, void* data) noexcept;
 ```
+Builds a type erased function object from manually provided [allocator,] vtable and data pointers. When the allocator is provided, the data pointer must be allocated according to the [allocator requirements.](Alloc#requirements).
+
+### Default constructor
+```cpp
+template <typename... Sigs>
+FnRefDyn<Sigs...>::FnRefDyn() = default;
+
+template <typename... Sigs>
+FnMutDyn<Sigs...>::FnMutDyn() = default;
+
+template <typename... Sigs>
+FnDyn<Sigs...>::FnDyn() = default;
+```
+Default-constructs the allocator when available, and sets the vtable and data pointers to null.
