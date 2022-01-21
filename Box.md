@@ -12,7 +12,7 @@ struct veg::Box: BoxIncomplete<T, A> { using BoxIncomplete<T, A>::BoxIncomplete;
 ```
 
 A heap allocated smart pointer type that accepts a type `T` and allocator `A` template parameters.
-`BoxIncomplete` may be used with incomplete `T`, so `NOTHROW_COPY` tells whether the type `T` may throw exceptions while being copied. This is used to determine the exception specification of `BoxIncomplete`'s copy operations.  
+`BoxIncomplete` may be used with incomplete `T`, so `NOTHROW_COPY` tells whether the type `T` may throw exceptions while being copied. This is used to determine the exception specification of `BoxIncomplete`'s copy operations. It needs to be manually specified when used with an incomplete type, but will be statically asserted later in a context where the type is complete, to prevent programmer error.
 
 `BoxIncomplete` is always copyable and copy-assignable. If those operations are odr-used when `T` or `A` isn't copyable, the program is ill-formed. `Box`'s copy constructor and assignment operator are SFINAE-friendly.
 
