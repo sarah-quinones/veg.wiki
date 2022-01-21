@@ -31,12 +31,11 @@ Box<T, A>::~Box() noexcept;
 Destroys the inner value and frees the allocation if the pointer is not null.
 ***
 
-## Raw constructor
+## Unsafe raw constructor
 ```cpp
 template <typename T, typename A>
 Box<T, A>::Box(Unsafe, FromRawParts, A alloc, T* ptr) noexcept;
 ```
-Unsafe constructor:  
 Builds a box from an allocator and a pointer. The pointer must be allocated according to the [allocator requirements](Alloc#requirements).  
 Example:
 ```cpp
