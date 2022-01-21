@@ -66,11 +66,11 @@ FnRefDyn<Sigs...>::FnRefDyn(Unsafe /* unsafe */, FromRawParts /* from_raw_parts 
 template <typename... Sigs>
 FnMutDyn<Sigs...>::FnMutDyn(Unsafe /* unsafe */, FromRawParts /* from_raw_parts */, VTable const* vtable, void* data) noexcept;
 
-template <typename... Sigs>
-FnDyn<Sigs...>::FnDyn(Unsafe /* unsafe */, FromRawParts /* from_raw_parts */, A alloc, VTable const* vtable, void* data) noexcept;
+template <typename A, typename... Sigs>
+FnDyn<A, Sigs...>::FnDyn(Unsafe /* unsafe */, FromRawParts /* from_raw_parts */, A alloc, VTable const* vtable, void* data) noexcept;
 ```
-Builds a type erased function object from manually provided [allocator,] vtable and data pointer. When the allocator is provided, the data pointer must be allocated according to the [allocator requirements](Alloc#requirements).
-
+Builds a type erased function object from manually provided [allocator,] vtable and data pointers. When the allocator is provided, the data pointer must be allocated according to the [allocator requirements](Alloc#requirements).
+***
 ### Default constructor
 ```cpp
 template <typename... Sigs>
@@ -79,11 +79,11 @@ FnRefDyn<Sigs...>::FnRefDyn() = default;
 template <typename... Sigs>
 FnMutDyn<Sigs...>::FnMutDyn() = default;
 
-template <typename... Sigs>
-FnDyn<Sigs...>::FnDyn() = default;
+template <typename A, typename... Sigs>
+FnDyn<A, Sigs...>::FnDyn() = default;
 ```
-Default-constructs the allocator when available, and sets the vtable and data pointer to null.
-
+Default-constructs the allocator when available, and sets the vtable and data pointers to null.
+***
 ### Converting constructor
 ```cpp
 template <typename... Sigs>
@@ -96,10 +96,83 @@ FnMutDyn<Sigs...>::FnMutDyn(From /* from */, RefMut<T> t) noexcept;
 
 template <typename A, typename... Sigs>
 template <typename T>
-FnRefDyn<Sigs...>::FnRefDyn(From /* from */, A alloc, T t) noexcept(nothrow_movable<T> && alloc::nothrow_alloc<T>);
+FnRefDyn<A, Sigs...>::FnRefDyn(From /* from */, A alloc, T t) noexcept(nothrow_movable<T> && alloc::nothrow_alloc<T>);
 
 template <typename A, typename... Sigs>
 template <typename FnT, typename T = meta::invoke_result_t<FnT>>
-FnRefDyn<Sigs...>::FnRefDyn(InPlace<From> /* inplace[from] */, A alloc, T t) noexcept(nothrow_fn_once<FnT, T> && alloc::nothrow_alloc<T>);
+FnRefDyn<A, Sigs...>::FnRefDyn(InPlace<From> /* inplace[from] */, A alloc, T t) noexcept(nothrow_fn_once<FnT, T> && alloc::nothrow_alloc<T>);
 ```
 Builds the vtable pointer from the corresponding call operations. And holds a pointer to the provided reference, or moves the object into a heap allocation for the owning case.
+
+## Getters
+```cpp
+template <typename A, typename... Sigs>
+auto FnDyn<A, Sigs...>::alloc_ref() const noexcept -> Ref<A>;
+template <typename A, typename... Sigs>
+auto FnDyn<A, Sigs...>::alloc_mut(Unsafe /* unsafe */) noexcept -> RefMut<A>;
+```
+Get a [mutable] reference to the allocator.
+***
+```cpp
+template <typename... Sigs>
+auto FnRefDyn<Sigs...>::vtable() const noexcept -> VTable const*;
+template <typename... Sigs>
+auto FnMutDyn<Sigs...>::vtable() const noexcept -> VTable const*;
+template <typename A, typename... Sigs>
+auto FnDyn<A, Sigs...>::vtable() const noexcept -> VTable const*;
+```
+Get the vtable pointer.
+***
+```cpp
+template <typename... Sigs>
+auto FnRefDyn<Sigs...>::ptr() const noexcept -> void const*;
+template <typename... Sigs>
+auto FnRefDyn<Sigs...>::ptr_mut() noexcept -> void*;
+
+template <typename... Sigs>
+auto FnMutDyn<Sigs...>::ptr() const noexcept -> void const*;
+template <typename... Sigs>
+auto FnMutDyn<Sigs...>::ptr_mut() noexcept -> void*;
+
+template <typename A, typename... Sigs>
+auto FnDyn<A, Sigs...>::ptr() const noexcept -> void const*;
+template <typename A, typename... Sigs>
+auto FnDyn<A, Sigs...>::ptr_mut() noexcept -> void*;
+```
+Get the data pointer [mutably].
+***
+```cpp
+template <typename... Sigs>
+auto FnRefDyn<Sigs...>::vtable_ref() const noexcept -> Ref<VTable const*>;
+template <typename... Sigs>
+auto FnRefDyn<Sigs...>::vtable_mut() noexcept -> RefMut<VTable const*>;
+
+template <typename... Sigs>
+auto FnMutDyn<Sigs...>::vtable_ref() const noexcept -> Ref<VTable const*>;
+template <typename... Sigs>
+auto FnMutDyn<Sigs...>::vtable_mut() noexcept -> RefMut<VTable const*>;
+
+template <typename A, typename... Sigs>
+auto FnDyn<A, Sigs...>::vtable_ref() const noexcept -> Ref<VTable const*>;
+template <typename A, typename... Sigs>
+auto FnDyn<A, Sigs...>::vtable_mut() noexcept -> RefMut<VTable const*>;
+```
+Get a [mutable] reference to the vtable pointer.
+***
+```cpp
+template <typename... Sigs>
+auto FnRefDyn<Sigs...>::data_ref() const noexcept -> Ref<void*>;
+template <typename... Sigs>
+auto FnRefDyn<Sigs...>::data_mut() noexcept -> RefMut<void*>;
+
+template <typename... Sigs>
+auto FnMutDyn<Sigs...>::data_ref() const noexcept -> Ref<void*>;
+template <typename... Sigs>
+auto FnMutDyn<Sigs...>::data_mut() noexcept -> RefMut<void*>;
+
+template <typename A, typename... Sigs>
+auto FnDyn<A, Sigs...>::data_ref() const noexcept -> Ref<void*>;
+template <typename A, typename... Sigs>
+auto FnDyn<A, Sigs...>::data_mut() noexcept -> RefMut<void*>;
+```
+Get a [mutable] reference to the data pointer.
