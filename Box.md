@@ -19,14 +19,15 @@ A heap allocated smart pointer type that accepts a type `T` and allocator `A` te
 
 `BoxIncomplete` is always copyable and copy-assignable. If those operations are odr-used when `T` or `A` isn't copyable, the program is ill-formed. `Box`'s copy constructor and assignment operator are SFINAE-friendly.
 
-# Constraints:
+# Constraints
 ```cpp
 nothrow_movable<A>
 nothrow_move_assignable<A>
 NOTHROW_COPY == (nothrow_copyable<T> && nothrow_copy_assignable<T>) /* in a context where the type is complete */
 ```
 
-# Interface:
+# Interface
+## Destructor
 ```cpp
 template <typename T, typename A>
 Box<T, A>::~Box() noexcept;
