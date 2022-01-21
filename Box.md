@@ -1,4 +1,9 @@
 ```cpp
+// From header
+#include <veg/box.hpp>
+```
+
+```cpp
 template <
   typename T,
   typename A,
@@ -7,9 +12,6 @@ struct veg::memory::BoxIncomplete { /*...*/ };
 
 template <typename T, typename A = mem::SystemAlloc>
 struct veg::Box: BoxIncomplete<T, A> { using BoxIncomplete<T, A>::BoxIncomplete; /*...*/ };
-
-// From header
-#include <veg/box.hpp>
 ```
 
 A heap allocated smart pointer type that accepts a type `T` and allocator `A` template parameters.
