@@ -39,12 +39,17 @@ Box<T, A>::Box(Unsafe, FromRawParts, A alloc, T* ptr) noexcept;
 Builds a box from an allocator and a pointer. The pointer must be allocated according to the [allocator requirements](Alloc#requirements).  
 Example:
 ```cpp
+// create an instance of our allocator
 auto alloc = mem::SystemAlloc{};
+// allocate memory for the data
 auto ptr = mem::Alloc<mem::SystemAlloc>::alloc(
   mut(alloc),
   mem::Layout{sizeof(int), alignof(int)}
 ).data;
+// emplace object in the allocated memory
 mem::construct_at(ptr, 3);
+
+// move it all inside a Box
 auto b = Box<int>{unsafe, from_raw_parts, VEG_FWD(alloc), ptr};
 VEG_ASSERT(b.ptr() == ptr);
 VEG_ASSERT(*b == 3);
