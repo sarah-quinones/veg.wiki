@@ -30,7 +30,7 @@ Box<T, A>::~Box() noexcept;
 ```
 Destroys the inner value and frees the allocation if the pointer is not null.
 ***
-## Raw constructor
+
 ## Raw constructor
 ```cpp
 template <typename T, typename A>
