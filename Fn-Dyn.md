@@ -24,7 +24,8 @@ This header provides type erased view and owning function types. These may be us
 They take a tuple-ish of function objects (by using the call operator on the result of the indexing operator, i.e., `f[Fix<I>{}](args...)`) that respectively satisfy the given signatures.
 
 A valid signature must match `fn::NoThrowIf<B, auto (Args...) [const&|&|&&] -> Ret>`.  
-`FnRefDyn` only takes in `const&` signatures, and `FnMutDyn` only takes `const&` and `&` signatures.
+`FnRefDyn` only takes in `const&` signatures, and `FnMutDyn` only takes `const&` and `&` signatures.  
+The trailing `[const&|&|&&]` is the c-ref qualification of the implicit `this` parameter of the generated call functions.
 
 Example usage:
 ```cpp
