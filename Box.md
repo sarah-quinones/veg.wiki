@@ -42,7 +42,7 @@ Destroys the inner value and frees the allocation if the pointer is not null.
 ### Unsafe raw constructor
 ```cpp
 template <typename T, typename A>
-Box<T, A>::Box(Unsafe, FromRawParts, A alloc, T* ptr) noexcept;
+Box<T, A>::Box(Unsafe /* unsafe */, FromRawParts /* from_raw_parts */, A alloc, T* ptr) noexcept;
 ```
 Builds a box from an allocator and a null pointer or a pointer to an allocated object. The pointer must be allocated according to the [allocator requirements](Alloc#requirements).  
 Example:
@@ -78,7 +78,7 @@ VEG_ASSERT(b.ptr() == nullptr);
 ### Alloc constructor
 ```cpp
 template <typename T, typename A>
-Box<T, A>::Box(FromAlloc, A alloc) noexcept;
+Box<T, A>::Box(FromAlloc /* from_alloc */, A alloc) noexcept;
 ```
 Builds a box from an allocator and a null pointer.  
 Example:
@@ -90,7 +90,7 @@ VEG_ASSERT(b.ptr() == nullptr);
 ### Alloc and value constructor
 ```cpp
 template <typename T, typename A>
-Box<T, A>::Box(FromAllocAndValue, A alloc, T value) noexcept(nothrow_movable<T> && alloc::nothrow_alloc<A>);
+Box<T, A>::Box(FromAllocAndValue /* from_alloc_and_value */, A alloc, T value) noexcept(nothrow_movable<T> && alloc::nothrow_alloc<A>);
 ```
 Builds a box from an allocator and a value. `alloc` is used to allocate the memory and `value` is moved into it.  
 Example:
