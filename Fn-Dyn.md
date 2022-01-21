@@ -12,7 +12,9 @@ struct FnDyn { /*...*/ };
 ```
 This header provides type erased view and owning function types. These may be used with one or more signatures. The owning version takes an allocator as a template parameter.
 
-They take a tuple-ish of function objects (by using the call operator on the result of the indexing operator, i.e., `f[Fix<0>{}](args...)`) that respectively satisfy the given signatures.
+They take a tuple-ish of function objects (by using the call operator on the result of the indexing operator, i.e., `f[Fix<I>{}](args...)`) that respectively satisfy the given signatures.
+
+A valid signature must be `fn::NoThrowIf<B, auto (Args...) [const&|&|&&] -> Ret>`
 
 Example usage:
 ```cpp
