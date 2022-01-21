@@ -1,11 +1,13 @@
 ```cpp
+// <veg/box.hpp>
+
 template <
   typename T,
   typename A,
   bool NOTHROW_COPY = nothrow_copyable<T> && nothrow_copy_assignable<T>>
 struct veg::memory::BoxIncomplete { /*...*/ };
 
-template <typename T, typename A>
+template <typename T, typename A = mem::SystemAlloc>
 struct veg::Box: BoxIncomplete<T, A> { using BoxIncomplete<T, A>::BoxIncomplete; /*...*/ };
 ```
 
@@ -32,25 +34,57 @@ Destroys the inner value and frees the allocation if the pointer is not null.
 template <typename T, typename A>
 Box<T, A>::Box(Unsafe, FromRawParts, A alloc, T* ptr) noexcept;
 ```
-Builds a box from an allocator and a pointer. The pointer must be allocated according to the [allocator requirements](Alloc#requirements)
+Builds a box from an allocator and a pointer. The pointer must be allocated according to the [allocator requirements](Alloc#requirements).  
+Example:
+```cpp
+using namespace veg;
+auto alloc = mem::SystemAlloc{};
+auto ptr = mem::Alloc<mem::SystemAlloc>::alloc(
+  mut(alloc),
+  mem::Layout{sizeof(int), alignof(int)}
+).data;
+mem::construct_at(ptr, 3);
+auto b = Box<int>{unsafe, from_raw_parts, VEG_FWD(alloc), ptr};
+VEG_ASSERT(b.ptr() == ptr);
+VEG_ASSERT(*b == 3);
+```
 ***
 ```cpp
 template <typename T, typename A>
 Box<T, A>::Box() noexcept(nothrow_constructible<A>);
 ```
-Builds a box from a default constructed allocator and a null pointer.
+Builds a box from a default constructed allocator and a null pointer.  
+Example:
+```cpp
+using namespace veg;
+auto b = Box<int>{};
+VEG_ASSERT(b.ptr() == nullptr);
+```
 ***
 ```cpp
 template <typename T, typename A>
 Box<T, A>::Box(FromAlloc, A alloc) noexcept;
 ```
-Builds a box from an allocator and a null pointer.
+Builds a box from an allocator and a null pointer.  
+Example:
+```cpp
+using namespace veg;
+auto b = Box<int>{from_alloc, mem::SystemAlloc{}};
+VEG_ASSERT(b.ptr() == nullptr);
+```
 ***
 ```cpp
 template <typename T, typename A>
 Box<T, A>::Box(FromAllocAndValue, A alloc, T value) noexcept(nothrow_movable<T> && alloc::nothrow_alloc<A>);
 ```
-Builds a box from an allocator and a value. `alloc` is used to allocate the memory and `value` is moved into it.
+Builds a box from an allocator and a value. `alloc` is used to allocate the memory and `value` is moved into it.  
+Example:
+```cpp
+using namespace veg;
+auto b = Box<int>{from_alloc_and_value, mem::SystemAlloc{}, 3};
+VEG_ASSERT(b.ptr() != nullptr);
+VEG_ASSERT(*b == 3);
+```
 ***
 ```cpp
 explicit Box(Box const& rhs) noexcept(
@@ -97,7 +131,7 @@ Returns a [mutable] reference to the stored pointer.
 ***
 ```cpp
 auto ptr() const noexcept -> T const*;
-auto data_mut() noexcept -> T*;
+auto ptr_mut() noexcept -> T*;
 auto operator->() const noexcept -> T const*;
 auto operator->() noexcept -> T*;
 auto operator*() const noexcept -> T const&;
