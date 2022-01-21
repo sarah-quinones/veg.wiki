@@ -36,7 +36,7 @@ Destroys the inner value and frees the allocation if the pointer is not null.
 template <typename T, typename A>
 Box<T, A>::Box(Unsafe, FromRawParts, A alloc, T* ptr) noexcept;
 ```
-Builds a box from an allocator and a pointer. The pointer must be allocated according to the [allocator requirements](Alloc#requirements).  
+Builds a box from an allocator and a null pointer or a pointer to an allocated object. The pointer must be allocated according to the [allocator requirements](Alloc#requirements).  
 Example:
 ```cpp
 // create an instance of our allocator
