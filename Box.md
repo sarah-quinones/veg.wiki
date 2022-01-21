@@ -35,7 +35,8 @@ Box<T, A>::~Box() noexcept;
 Destroys the inner value and frees the allocation if the pointer is not null.
 ***
 
-## Unsafe raw constructor
+## Constructors
+### Unsafe raw constructor
 ```cpp
 template <typename T, typename A>
 Box<T, A>::Box(Unsafe, FromRawParts, A alloc, T* ptr) noexcept;
@@ -59,7 +60,7 @@ VEG_ASSERT(b.ptr() == ptr);
 VEG_ASSERT(*b == 3);
 ```
 ***
-## Default constructor
+### Default constructor
 ```cpp
 template <typename T, typename A>
 Box<T, A>::Box() noexcept(nothrow_constructible<A>);
@@ -71,7 +72,7 @@ auto b = Box<int>{};
 VEG_ASSERT(b.ptr() == nullptr);
 ```
 ***
-## Alloc constructor
+### Alloc constructor
 ```cpp
 template <typename T, typename A>
 Box<T, A>::Box(FromAlloc, A alloc) noexcept;
@@ -83,7 +84,7 @@ auto b = Box<int>{from_alloc, mem::SystemAlloc{}};
 VEG_ASSERT(b.ptr() == nullptr);
 ```
 ***
-## Alloc and value constructor
+### Alloc and value constructor
 ```cpp
 template <typename T, typename A>
 Box<T, A>::Box(FromAllocAndValue, A alloc, T value) noexcept(nothrow_movable<T> && alloc::nothrow_alloc<A>);
@@ -96,7 +97,7 @@ VEG_ASSERT(b.ptr() != nullptr);
 VEG_ASSERT(*b == 3);
 ```
 ***
-## Copy constructor
+### Copy constructor
 ```cpp
 explicit Box(Box const& rhs) noexcept(
   nothrow_copyable<A> &&
@@ -107,13 +108,15 @@ requires (copyable<A> && copyable<T>);
 ```
 Copies the allocator and value from `rhs`, which is left in an empty state.
 ***
-## Move constructor
+### Move constructor
 ```cpp
 Box(Box&& rhs) noexcept(nothrow_copyable<A> && nothrow_copyable<T>);
 ```
 Moves the allocator and pointer from `rhs`, which is left in an empty state.
 ***
-## Copy assignment operator
+
+## Assignment
+### Copy assignment operator
 ```cpp
 requires (copy_assignable<A>)
 auto operator=(Box const& rhs) noexcept(
@@ -125,27 +128,28 @@ auto operator=(Box const& rhs) noexcept(
 ```
 Copies the allocator and value from `rhs`. This may reuse `*this`'s allocation if the allocators compare equal.
 ***
-## Move assignment operator
+### Move assignment operator
 ```cpp
 auto operator=(Box&& rhs) noexcept -> Box&;
 ```
 Moves the allocator and pointer from `rhs`, which is left in an empty state.
 ***
-## Alloc ref getters
+## Getters
+### Alloc ref getters
 ```cpp
 auto alloc_ref() const noexcept -> Ref<A>;
 auto alloc_mut(Unsafe) noexcept -> RefMut<A>;
 ```
 Returns a [mutable] reference to the allocator.
 ***
-## Internal pointer ref getters
+### Internal pointer ref getters
 ```cpp
 auto data_ref() const noexcept -> Ref<T const*>;
 auto data_mut(Unsafe) noexcept -> RefMut<T*>;
 ```
 Returns a [mutable] reference to the stored pointer.
 ***
-## Pointer getters
+### Pointer getters
 ```cpp
 auto ptr() const noexcept -> T const*;
 auto ptr_mut() noexcept -> T*;
