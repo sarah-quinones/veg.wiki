@@ -163,3 +163,21 @@ auto operator*() noexcept -> T&;
 ```
 Returns the [mutable] stored pointer.
 For the `operator*` and `operator->` overloads, the program panics if the pointer is null.
+
+# Helpers
+```cpp
+template <typename T, typename A>
+auto box_with_alloc(A alloc, T val) noexcept(alloc::nothrow_alloc<A> && nothrow_movable<T>) -> Box<T, A>
+requires (
+  nothrow_movable<A> &&
+  nothrow_move_assignable<A> &&
+  alloc::alloc<A>
+);
+```
+Uses the alloc and value constructor and forwards the arguments.
+***
+```cpp
+template <typename T>
+auto box(T val) noexcept(nothrow_movable<T>) noexcept(nothrow_movable<T>) -> Box<T>;
+```
+Uses the alloc and value constructor and forwards the argument, with a default constructed allocator of type `mem::SystemAlloc`.
