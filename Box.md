@@ -1,3 +1,4 @@
+# [Source](https://github.com/kitegi/veg/blob/main/include/veg/box.hpp)
 ```cpp
 // From header
 #include <veg/box.hpp>
@@ -120,13 +121,13 @@ Moves the allocator and pointer from `rhs`, which is left in an empty state.
 ## Assignment
 ### Copy assignment operator
 ```cpp
-requires (copy_assignable<A>)
 auto operator=(Box const& rhs) noexcept(
   nothrow_copyable<A> &&
   nothrow_copyable<T> &&
   nothrow_copy_assignable<T> &&
   alloc::nothrow_alloc<A>
-) -> Box&;
+) -> Box&
+requires (copy_assignable<A>);
 ```
 Copies the allocator and value from `rhs`. This may reuse `*this`'s allocation if the allocators compare equal.
 ***
