@@ -90,8 +90,20 @@ FnRefDyn<A, Sigs...>::FnRefDyn(InPlace<From> /* inplace[from] */, A alloc, T t) 
 ```
 Builds the vtable pointer from the corresponding call operations. And holds a pointer to the provided reference, or moves the object into a heap allocation for the owning case.
 ***
+### Copy constructor
+```cpp
+FnRefDyn<Sigs...>::FnRefDyn(FnRefDyn const&) = default;
+FnMutDyn<Sigs...>::FnMutDyn(FnMutDyn const&) = delete;
+FnDyn<A, Sigs...>::FnDyn(FnDyn const&) = delete;
+```
+***
 ### Move constructor
-todo!()
+```cpp
+FnRefDyn<Sigs...>::FnRefDyn(FnRefDyn&&) = default;
+FnMutDyn<Sigs...>::FnMutDyn(FnMutDyn&&) = default;
+FnDyn<A, Sigs...>::FnDyn(FnDyn&&) noexcept;
+```
+Moves the value and leaves the source object in a null state.
 
 ## Getters
 ```cpp
