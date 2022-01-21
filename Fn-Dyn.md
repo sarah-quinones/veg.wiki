@@ -3,6 +3,9 @@
 #include <veg/fn_dyn.hpp>
 ```
 ```cpp
+template <typename T, usize I>
+using inner_ith = decltype(VEG_DECLVAL(T)[Fix<isize{I}>{}]);
+
 namespace fn {
 template <bool B, typename T>
 struct NoThrowIf;
