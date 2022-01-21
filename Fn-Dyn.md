@@ -57,6 +57,12 @@ nothrow_move_assignable<A>
 ```
 
 # Interface
+## Destructor
+```cpp
+FnDyn<A, Sigs...>::~FnDyn() noexcept;
+```
+Destroy the held object and release the allocation.
+
 ## Constructors
 ### Unsafe raw constructor
 ```cpp
