@@ -3,10 +3,10 @@ template <
   typename T,
   typename A,
   bool NOTHROW_COPY = nothrow_copyable<T> && nothrow_copy_assignable<T>>
-struct BoxIncomplete { /*...*/ };
+struct veg::memory::BoxIncomplete { /*...*/ };
 
 template <typename T, typename A>
-struct Box: BoxIncomplete<T, A> { using BoxIncomplete<T, A>::BoxIncomplete; /*...*/ };
+struct veg::Box: BoxIncomplete<T, A> { using BoxIncomplete<T, A>::BoxIncomplete; /*...*/ };
 ```
 
 A heap allocated smart pointer type that accepts a type `T` and allocator `A` template parameters.
