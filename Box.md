@@ -1,0 +1,107 @@
+```cpp
+template <
+  typename T,
+  typename A,
+  bool NOTHROW_COPY = nothrow_copyable<T> && nothrow_copy_assignable<T>>
+struct BoxIncomplete { /*...*/ };
+
+template <typename T, typename A>
+struct Box: BoxIncomplete<T, A> { using BoxIncomplete<T, A>::BoxIncomplete; /*...*/ };
+```
+
+A heap allocated smart pointer type that accepts a type `T` and allocator `A` template parameters.
+`BoxIncomplete` may be used with incomplete `T`, so `NOTHROW_COPY` tells whether the type `T` may throw exceptions while being copied. This is used to determine the exception specification of `BoxIncomplete`'s copy operations.  
+
+`BoxIncomplete` is always copyable and copy-assignable. If those operations are odr-used when `T` or `A` isn't copyable, the program is ill-formed. `Box`'s copy constructor and assignment operator are SFINAE-friendly.
+
+# Constraints:
+```cpp
+nothrow_movable<A>
+nothrow_move_assignable<A>
+NOTHROW_COPY == (nothrow_copyable<T> && nothrow_copy_assignable<T>) /* in a context where the type is complete */
+```
+
+# Interface:
+```cpp
+template <typename T, typename A>
+Box<T, A>::~Box() noexcept;
+```
+Destroys the inner value and frees the allocation if the pointer is not null.
+***
+```cpp
+template <typename T, typename A>
+Box<T, A>::Box(Unsafe, FromRawParts, A alloc, T* ptr) noexcept;
+```
+Builds a box from an allocator and a pointer. The pointer must be allocated according to the [allocator requirements](Alloc#requirements)
+***
+```cpp
+template <typename T, typename A>
+Box<T, A>::Box() noexcept(nothrow_constructible<A>);
+```
+Builds a box from a default constructed allocator and a null pointer.
+***
+```cpp
+template <typename T, typename A>
+Box<T, A>::Box(FromAlloc, A alloc) noexcept;
+```
+Builds a box from an allocator and a null pointer.
+***
+```cpp
+template <typename T, typename A>
+Box<T, A>::Box(FromAllocAndValue, A alloc, T value) noexcept(nothrow_movable<T> && alloc::nothrow_alloc<A>);
+```
+Builds a box from an allocator and a value. `alloc` is used to allocate the memory and `value` is moved into it.
+***
+```cpp
+explicit Box(Box const& rhs) noexcept(
+  nothrow_copyable<A> &&
+  nothrow_copyable<T> &&
+  alloc::nothrow_alloc<A>
+)
+requires (copyable<A> && copyable<T>);
+```
+Copies the allocator and value from `rhs`, which is left in an empty state.
+***
+```cpp
+Box(Box&& rhs) noexcept(nothrow_copyable<A> && nothrow_copyable<T>);
+```
+Moves the allocator and pointer from `rhs`, which is left in an empty state.
+***
+```cpp
+requires (copy_assignable<A>)
+auto operator=(Box const& rhs) noexcept(
+  nothrow_copyable<A> &&
+  nothrow_copyable<T> &&
+  nothrow_copy_assignable<T> &&
+  alloc::nothrow_alloc<A>
+) -> Box&;
+```
+Copies the allocator and value from `rhs`. This may reuse `*this`'s allocation if the allocators compare equal.
+***
+```cpp
+auto operator=(Box&& rhs) noexcept -> Box&;
+```
+Moves the allocator and pointer from `rhs`, which is left in an empty state.
+***
+```cpp
+auto alloc_ref() const noexcept -> Ref<A>;
+auto alloc_mut(Unsafe) noexcept -> RefMut<A>;
+```
+Returns a [mutable] reference to the allocator.
+***
+```cpp
+auto data_ref() noexcept -> Ref<T*>;
+auto data_mut(Unsafe) noexcept -> RefMut<T*>;
+```
+Returns a [mutable] reference to the stored pointer.
+***
+```cpp
+auto ptr() const noexcept -> T const*;
+auto data_mut() noexcept -> T*;
+auto operator->() const noexcept -> T const*;
+auto operator->() noexcept -> T*;
+auto operator*() const noexcept -> T const&;
+auto operator*() noexcept -> T&;
+```
+Returns the [mutable] stored pointer.
+For the `operator*` and `operator->` overloads, the program panics if the pointer is null.
