@@ -1,4 +1,13 @@
-`veg` is a c++ utility library with some commonly used vocabulary types, functional utilities, assertion macros and basic struct reflection.
+`veg` is a c++ utility library with some commonly used vocabulary types, functional utilities, assertion macros and basic struct reflection.  
+### Notes
+Aside from the default, copy, and move constructors, all the constructors in this library are tagged with empty tag types. They are documented as
+```cpp
+Class::Class(TagType /* tag_name */, Args...);
+// used like
+Class c{tag_name, args...};
+```
+
+In this documentation's code examples, the relevant header includes and a `using namespace veg;` declaration are implicit.
 
 ### Goals
  - correctness
