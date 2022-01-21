@@ -66,7 +66,7 @@ FnMutDyn<Sigs...>::FnMutDyn(Unsafe /* unsafe */, FromRawParts /* from_raw_parts 
 template <typename... Sigs>
 FnDyn<Sigs...>::FnDyn(Unsafe /* unsafe */, FromRawParts /* from_raw_parts */, A alloc, VTable vtable, void* data) noexcept;
 ```
-Builds a type erased function object from manually provided [allocator,] vtable and data pointers. When the allocator is provided, the data pointer must be allocated according to the [allocator requirements.](Alloc#requirements).
+Builds a type erased function object from manually provided [allocator,] vtable and data pointers. When the allocator is provided, the data pointer must be allocated according to the [allocator requirements](Alloc#requirements).
 
 ### Default constructor
 ```cpp
