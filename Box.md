@@ -109,7 +109,7 @@ explicit Box(Box const& rhs) noexcept(
 )
 requires (copyable<A> && copyable<T>);
 ```
-Copies the allocator and value from `rhs`, which is left in an empty state.
+Copies the allocator and value from `rhs`.
 ***
 ### Move constructor
 ```cpp
