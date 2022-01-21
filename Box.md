@@ -39,7 +39,6 @@ Box<T, A>::Box(Unsafe, FromRawParts, A alloc, T* ptr) noexcept;
 Builds a box from an allocator and a pointer. The pointer must be allocated according to the [allocator requirements](Alloc#requirements).  
 Example:
 ```cpp
-using namespace veg;
 auto alloc = mem::SystemAlloc{};
 auto ptr = mem::Alloc<mem::SystemAlloc>::alloc(
   mut(alloc),
@@ -59,7 +58,6 @@ Box<T, A>::Box() noexcept(nothrow_constructible<A>);
 Builds a box from a default constructed allocator and a null pointer.  
 Example:
 ```cpp
-using namespace veg;
 auto b = Box<int>{};
 VEG_ASSERT(b.ptr() == nullptr);
 ```
@@ -72,7 +70,6 @@ Box<T, A>::Box(FromAlloc, A alloc) noexcept;
 Builds a box from an allocator and a null pointer.  
 Example:
 ```cpp
-using namespace veg;
 auto b = Box<int>{from_alloc, mem::SystemAlloc{}};
 VEG_ASSERT(b.ptr() == nullptr);
 ```
@@ -85,7 +82,6 @@ Box<T, A>::Box(FromAllocAndValue, A alloc, T value) noexcept(nothrow_movable<T> 
 Builds a box from an allocator and a value. `alloc` is used to allocate the memory and `value` is moved into it.  
 Example:
 ```cpp
-using namespace veg;
 auto b = Box<int>{from_alloc_and_value, mem::SystemAlloc{}, 3};
 VEG_ASSERT(b.ptr() != nullptr);
 VEG_ASSERT(*b == 3);
