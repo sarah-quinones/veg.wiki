@@ -135,7 +135,7 @@ Returns a [mutable] reference to the allocator.
 ***
 ## Internal pointer ref getters
 ```cpp
-auto data_ref() noexcept -> Ref<T*>;
+auto data_ref() const noexcept -> Ref<T const*>;
 auto data_mut(Unsafe) noexcept -> RefMut<T*>;
 ```
 Returns a [mutable] reference to the stored pointer.
