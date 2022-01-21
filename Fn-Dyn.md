@@ -28,7 +28,7 @@ They take a tuple-ish of function objects (by using the call operator on the res
 
 A valid signature must match `fn::NoThrowIf<B, auto (Args...) [const&|&|&&] -> Ret>`.  
 `FnRefDyn` only takes in `const&` signatures, and `FnMutDyn` only takes `const&` and `&` signatures.  
-The trailing `[const&|&|&&]` is the c-ref qualification of the implicit `this` parameter of the generated call functions.
+The trailing `[const&|&|&&]` is the const-ref qualification of the implicit `this` parameter of the generated call functions.
 
 Example usage:
 ```cpp
@@ -61,15 +61,15 @@ nothrow_move_assignable<A>
 ### Unsafe raw constructor
 ```cpp
 template <typename... Sigs>
-FnRefDyn<Sigs...>::FnRefDyn(Unsafe /* unsafe */, FromRawParts /* from_raw_parts */, VTable vtable, void* data) noexcept;
+FnRefDyn<Sigs...>::FnRefDyn(Unsafe /* unsafe */, FromRawParts /* from_raw_parts */, VTable const* vtable, void* data) noexcept;
 
 template <typename... Sigs>
-FnMutDyn<Sigs...>::FnMutDyn(Unsafe /* unsafe */, FromRawParts /* from_raw_parts */, VTable vtable, void* data) noexcept;
+FnMutDyn<Sigs...>::FnMutDyn(Unsafe /* unsafe */, FromRawParts /* from_raw_parts */, VTable const* vtable, void* data) noexcept;
 
 template <typename... Sigs>
-FnDyn<Sigs...>::FnDyn(Unsafe /* unsafe */, FromRawParts /* from_raw_parts */, A alloc, VTable vtable, void* data) noexcept;
+FnDyn<Sigs...>::FnDyn(Unsafe /* unsafe */, FromRawParts /* from_raw_parts */, A alloc, VTable const* vtable, void* data) noexcept;
 ```
-Builds a type erased function object from manually provided [allocator,] vtable and data pointers. When the allocator is provided, the data pointer must be allocated according to the [allocator requirements](Alloc#requirements).
+Builds a type erased function object from manually provided [allocator,] vtable and data pointer. When the allocator is provided, the data pointer must be allocated according to the [allocator requirements](Alloc#requirements).
 
 ### Default constructor
 ```cpp
@@ -82,4 +82,24 @@ FnMutDyn<Sigs...>::FnMutDyn() = default;
 template <typename... Sigs>
 FnDyn<Sigs...>::FnDyn() = default;
 ```
-Default-constructs the allocator when available, and sets the vtable and data pointers to null.
+Default-constructs the allocator when available, and sets the vtable and data pointer to null.
+
+### Converting constructor
+```cpp
+template <typename... Sigs>
+template <typename T>
+FnRefDyn<Sigs...>::FnRefDyn(From /* from */, Ref<T> t) noexcept;
+
+template <typename... Sigs>
+template <typename T>
+FnMutDyn<Sigs...>::FnMutDyn(From /* from */, RefMut<T> t) noexcept;
+
+template <typename A, typename... Sigs>
+template <typename T>
+FnRefDyn<Sigs...>::FnRefDyn(From /* from */, A alloc, T t) noexcept(nothrow_movable<T> && alloc::nothrow_alloc<T>);
+
+template <typename A, typename... Sigs>
+template <typename FnT, typename T = meta::invoke_result_t<FnT>>
+FnRefDyn<Sigs...>::FnRefDyn(InPlace<From> /* inplace[from] */, A alloc, T t) noexcept(nothrow_fn_once<FnT, T> && alloc::nothrow_alloc<T>);
+```
+Builds the vtable pointer from the corresponding call operations. And holds a pointer to the provided reference, or moves the object into a heap allocation for the owning case.
