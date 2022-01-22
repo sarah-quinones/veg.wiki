@@ -1,4 +1,5 @@
 # [Box](box)
+`#include <veg/box.hpp>`  
 A pointer type for heap allocation.
 
 # [Fn Dyn](Fn-Dyn)
@@ -54,4 +55,5 @@ auto main() -> int {
 ```
 
 # [Vec](vec)
+`#include <veg/vec.hpp>`  
 Contiguous container type, supports the use of custom allocators through `veg`'s allocator interface.
