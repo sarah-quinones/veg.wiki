@@ -22,7 +22,13 @@ inline constexpr struct None {} none;
 Option<T>::Option(None /* none */) noexcept;
 Option<T>::Option() noexcept;
 ```
-Initializes `*this` in a valueless state.
+Initializes `*this` in a valueless state.  
+
+Example:
+```cpp
+Option<int> o{none};
+VEG_ASSERT(o.is_none());
+```
 ***
 ### Some constructor
 ```cpp
@@ -31,13 +37,20 @@ Option<T>::Option(Some /* some */, T value) noexcept;
 template <typename Fn>
 Option<T>::Option(InPlace<Some> /* inplace[some] */, Fn fn) noexcept(nothrow_fn_once<Fn, T>);
 ```
-Initializes `*this` with the given value, or by invoking the given function object.
+Initializes `*this` with the given value, or by invoking the given function object.  
+
+Example:
+```cpp
+Option<int> o{some, 3};
+VEG_ASSERT(o.is_some());
+VEG_ASSERT(o.contains(ref(3)));
+```
 ***
 ### Copy constructor
 ```cpp
-Option<T>::Option(Option const&) noexcept(nothrow_copyable<T>);
+explicit Option<T>::Option(Option const&) noexcept(nothrow_copyable<T>);
 ```
-Copies the inner value from the source if it's available. Otherwise, initializes `*this` with `none`.
+Copies the inner value from the source if it's available. Otherwise, initializes `*this` with `none`.  
 ***
 ### Move constructor
 ```cpp
@@ -70,27 +83,62 @@ requires (eq<T, U>);
 ```
 `is_some` returns true if the optional holds a value.  
 `is_none` returns true if the optional doesn't hold a value.  
-`contains` returns true if the optional holds a value and it compares equal to the given value.
+`contains` returns true if the optional holds a value and it compares equal to the given value.  
+
+Example:
+```cpp
+auto n = Option<int>{none};
+VEG_ASSERT(n.is_none());
+
+auto o = some(3);
+VEG_ASSERT(o.is_some());
+VEG_ASSERT(o.contains(ref(3)));
+```
 ***
 ### Unwrap
 ```cpp
 auto Option<T>::unwrap() && noexcept(nothrow_movable<T>) -> T;
 auto Option<T>::unwrap_unchecked(Unsafe /* unsafe */) && noexcept(nothrow_movable<T>) -> T;
 ```
-Returns the inner value, `unwrap` panics if `*this` doesn't hold a value, while `unwrap_unchecked` results in undefined behavior in that case.
+Returns the inner value, `unwrap` panics if `*this` doesn't hold a value, while `unwrap_unchecked` results in undefined behavior in that case.  
+
+Example:
+```cpp
+VEG_ASSERT(some(3).unwrap() == 3);
+VEG_ASSERT(some(3).unwrap_unchecked(unsafe) == 3);
+```
 ***
 ### Take
 ```cpp
 auto Option<T>::take() noexcept(nothrow_movable<T>) -> Option<T>;
 ```
 Returns the inner value if it exists. Otherwise, returns `none`.  
-Leaves `*this` in a `none` state.
+Leaves `*this` in a `none` state.  
+
+Example:
+```cpp
+Option<int> a = some(3);
+VEG_ASSERT(a.take() == some(3));
+VEG_ASSERT(a.is_none());
+
+Option<int> b = none;
+VEG_ASSERT(b.take().is_none());
+VEG_ASSERT(b.is_none());
+```
 ***
 ### Reset
 ```cpp
 void Option<T>::reset() noexcept(nothrow_destructible<T>);
 ```
-Destroys the inner value if it exists, leaving `*this` in a `none` state.
+Destroys the inner value if it exists, leaving `*this` in a `none` state.  
+
+Example:
+```cpp
+Option<int> a = some(3);
+VEG_ASSERT(a.is_some());
+a.reset();
+VEG_ASSERT(a.is_none());
+```
 ***
 ### Emplace
 ```cpp
@@ -101,6 +149,19 @@ auto Option<T>::emplace(T value) noexcept(nothrow_movable<T>) -> T&;
 ```
 `emplace_with` destroys the current value if it exists and sets `*this` to the result of the function.  
 `emplace` destroys the current value if it exists and sets `*this` to the given value.
+
+Example:
+```cpp
+Option<int> a = none;
+VEG_ASSERT(a.is_none());
+a.emplace(3);
+VEG_ASSERT(a.is_some());
+VEG_ASSERT(a.contains(ref(3)));
+
+a.emplace_with([&](){ return 4; });
+VEG_ASSERT(a.is_some());
+VEG_ASSERT(a.contains(ref(4)));
+```
 ***
 ### As ref/mut
 ```cpp
