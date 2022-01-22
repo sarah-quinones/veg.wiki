@@ -118,14 +118,6 @@ requires (fn_once<Fn, bool, Ref<T>>);
 ```
 Returns the inner value if it exists and satisfies the predicate. Otherwise, returns `none`.
 ***
-### Filter
-```cpp
-template <typename Fn>
-auto Option<T>::filter(Fn fn) && noexcept(nothrow_movable<T> && nothrow_fn_once<Fn, bool, Ref<T>>) -> Option<T>
-requires (fn_once<Fn, bool, Ref<T>>);
-```
-Returns the inner value if it exists and satisfies the predicate. Otherwise, returns `none`.
-***
 ### Map
 ```cpp
 template <typename Fn>
