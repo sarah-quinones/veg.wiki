@@ -10,11 +10,11 @@ Type-erased function view and owning types.
 `#include <veg/option.hpp>`  
 A type that may either hold a value or not.
 
-# [Ref/RefMut](ref)
+# [Ref/RefMut](ref[mut])
 `#include <veg/ref.hpp>`  
 Lightweight wrapper around pointers (to const or mutable data) that ensures it can't be null. Has value semantics rather than reference semantics.
 
-# [Slice/SliceMut](slice)
+# [Slice/SliceMut](slice[mut])
 `#include <veg/slice.hpp>`  
 Lightweight wrapper around pointer (to const or mutable data) + size of a contiguous range.
 
