@@ -45,6 +45,7 @@ template <typename T, typename A>
 Box<T, A>::Box(Unsafe /* unsafe */, FromRawParts /* from_raw_parts */, A alloc, T* ptr) noexcept;
 ```
 Builds a box from an allocator and a null pointer or a pointer to an allocated object. The pointer must be allocated according to the [allocator requirements](Alloc#requirements).  
+
 Example:
 ```cpp
 // create an instance of our allocator
@@ -69,6 +70,7 @@ template <typename T, typename A>
 Box<T, A>::Box() noexcept(nothrow_constructible<A>);
 ```
 Builds a box from a default constructed allocator and a null pointer.  
+
 Example:
 ```cpp
 auto b = Box<int>{};
@@ -81,6 +83,7 @@ template <typename T, typename A>
 Box<T, A>::Box(FromAlloc /* from_alloc */, A alloc) noexcept;
 ```
 Builds a box from an allocator and a null pointer.  
+
 Example:
 ```cpp
 auto b = Box<int>{from_alloc, mem::SystemAlloc{}};
@@ -93,6 +96,7 @@ template <typename T, typename A>
 Box<T, A>::Box(FromAllocAndValue /* from_alloc_and_value */, A alloc, T value) noexcept(nothrow_movable<T> && alloc::nothrow_alloc<A>);
 ```
 Builds a box from an allocator and a value. `alloc` is used to allocate the memory and `value` is moved into it.  
+
 Example:
 ```cpp
 auto b = Box<int>{from_alloc_and_value, mem::SystemAlloc{}, 3};
