@@ -21,18 +21,6 @@ Lightweight wrapper around pointer (to const or mutable data) + size of a contig
 # [Tuple](tuple)  
 `#include <veg/tuple.hpp>`  
 Lightweight product type. Supports structured bindings.  
-Example:  
-```cpp
-#include <veg/tuple.hpp>
-
-using namespace veg;
-auto main() -> int {
-  Tuple<int, float> t;
-  t[0_c] = 13;
-  t[1_c] = 3.5F;
-  dbg(t); // prints { 13, +3.5000e+00, }
-}
-```
 
 # [Uwunion](uwunion)
 `#include <veg/uwunion.hpp>`  
