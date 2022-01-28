@@ -8,6 +8,7 @@ template <typename... Ts>
 struct Tuple { /*...*/ };
 } // namespace veg
 ```
+A lightweight tuple type with `operator[]` access notation and support for structured bindings (since C++17).
 
 Example:  
 ```cpp
