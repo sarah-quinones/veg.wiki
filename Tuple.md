@@ -22,3 +22,35 @@ auto main() -> int {
   dbg(t); // prints { 13, +3.5000e+00, }
 }
 ```
+
+# Interface
+## Constructors
+### Tuple constructor
+```cpp
+Tuple<Ts...>::Tuple(Tuplify /*tuplify*/, Ts... args) noexcept(nothrow_movable<Ts> && ...);
+
+template <typename... Fns>
+Tuple<Ts...>::Tuple(InPlace<Tuplify> /*inplace[tuplify]*/, Fns... fns) noexcept(nothrow_fn_once<Fns, Ts> && ...)
+requires(fn_once<Fns, Ts> && ...);
+```
+Builds a tuple from the provided arguments, or in place by calling the provided functions.
+***
+```cpp
+auto Tuple<Ts...>::as_ref() const& noexcept -> Tuple<Ref<Ts>...>
+auto Tuple<Ts...>::as_mut() & noexcept -> Tuple<Ref<Ts>...>
+```
+Returns a tuple of [mutable] [references](Ref-RefMut) to the contained values.
+***
+```cpp
+template <isize I>
+auto Tuple<Ts...>::operator[](Fix<I>) const& noexcept -> Ts[I] const&
+requires (I < sizeof...(Ts));
+
+template <isize I>
+auto Tuple<Ts...>::operator[](Fix<I>) & noexcept -> Ts[I]&
+requires (I < sizeof...(Ts));
+
+template <isize I>
+auto Tuple<Ts...>::operator[](Fix<I>) && noexcept(nothrow_movable<Ts[I]>) -> Ts[I]
+requires (I < sizeof...(Ts));
+```
