@@ -16,7 +16,9 @@ Example:
 
 using namespace veg;
 auto main() -> int {
-  Tuple<int, float> t;
+  Tuple<int, float> t{tuplify, 3, 2.5};
+  dbg(t); // prints { 3, +2.5000e+00, }
+
   t[0_c] = 13;
   t[1_c] = 3.5F;
   dbg(t); // prints { 13, +3.5000e+00, }
