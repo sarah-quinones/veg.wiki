@@ -54,3 +54,4 @@ template <isize I>
 auto Tuple<Ts...>::operator[](Fix<I>) && noexcept(nothrow_movable<Ts[I]>) -> Ts[I]
 requires (I < sizeof...(Ts));
 ```
+Returns the I-th value or a [mutable] reference to it.
