@@ -34,9 +34,8 @@ Example usage:
 ```cpp
 #include <veg/fn_dyn.hpp>
 
+using namespace veg;
 auto main() -> int {
-  using namespace veg;
-
   auto t = tuplify( //
       [](int i) { return 2 * i; },
       [](float f) { return 3 * f; });
