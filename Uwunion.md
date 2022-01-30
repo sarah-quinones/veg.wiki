@@ -235,6 +235,7 @@ auto Uwunion<Ts...>::visit_i(Fn fn) && noexcept(nothrow_fn_once<inner_ith<Fn>, R
 requires (fn_once<Fn, Ret, Ts> && ...);
 ```
 Where `Is = [0, 1, ..., sizeof...(Ts) - 1]`.  
+`meta::coalesce_t` checks that the return types are all the same.  
 `visit` takes a function object that can be called with any of the union members. Then calls it with the active member to produce the returned value.
 
 `visit_i` takes a tuple-ish (anything that has static `operator[]` indexing) of function objects that can be called with any of the union members. Then calls it with the active member to produce the returned value. This can be used when two `Ts` are equal but different outputs are desired for each one of them.
