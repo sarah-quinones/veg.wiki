@@ -82,18 +82,19 @@ Default-constructs the allocator when available, and sets the vtable and data po
 ### Converting constructor
 ```cpp
 template <typename T>
-FnRefDyn<Sigs...>::FnRefDyn(From /* from */, Ref<T> t) noexcept;
+FnRefDyn<Sigs...>::FnRefDyn(FromI /* from_i */, Ref<T> t) noexcept;
 
 template <typename T>
-FnMutDyn<Sigs...>::FnMutDyn(From /* from */, RefMut<T> t) noexcept;
+FnMutDyn<Sigs...>::FnMutDyn(FromI /* from_i */, RefMut<T> t) noexcept;
 
 template <typename T>
-FnRefDyn<A, Sigs...>::FnRefDyn(From /* from */, A alloc, T t) noexcept(nothrow_movable<T> && alloc::nothrow_alloc<T>);
+FnRefDyn<A, Sigs...>::FnRefDyn(FromI /* from_i */, A alloc, T t) noexcept(nothrow_movable<T> && alloc::nothrow_alloc<T>);
 
 template <typename FnT, typename T = meta::invoke_result_t<FnT>>
-FnRefDyn<A, Sigs...>::FnRefDyn(InPlace<From> /* inplace[from] */, A alloc, T t) noexcept(nothrow_fn_once<FnT, T> && alloc::nothrow_alloc<T>);
+FnRefDyn<A, Sigs...>::FnRefDyn(InPlace<FromI> /* inplace[from_i] */, A alloc, T t) noexcept(nothrow_fn_once<FnT, T> && alloc::nothrow_alloc<T>);
 ```
-Builds the vtable pointer from the corresponding call operations. And holds a pointer to the provided reference, or moves the object into a heap allocation for the owning case.
+Takes a tuple-ish (anything with static `operator[]` indexing) of callable functions, or a function producing such an object and builds the vtable pointer from the corresponding call operations. And holds a pointer to the provided reference, or moves the object into a heap allocation for the owning case.
+
 ***
 ### Copy constructor
 ```cpp
