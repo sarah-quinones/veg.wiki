@@ -81,3 +81,7 @@ auto SliceMut<T>::split_at(isize idx) const noexcept -> Tuple<Slice<T>, Slice<T>
 auto SliceMut<T>::split_at_mut(isize idx) noexcept -> Tuple<SliceMut<T>, SliceMut<T>>;
 ```
 Get two slices, the first one from the beginning of `*this` until the given index (exclusive), and the second one from the index until the end of `*this`.
+
+# Traits
+Implements the [`fmt::Dbg<Slice[Mut]<T>>`](Debug) trait: prints the pointed-to values.  
+Implements the [`cmp::Ord<Slice[Mut]<T>, Slice[Mut]<U>>`](Debug) trait and `operator==`: compares the pointed-to values lexicographically.
