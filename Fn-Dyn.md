@@ -30,7 +30,7 @@ A valid signature must match `fn::NoThrowIf<B, auto (Args...) [const&|&|&&] -> R
 `FnRefDyn` only takes in `const&` signatures, and `FnMutDyn` only takes `const&` and `&` signatures.  
 The trailing `[const&|&|&&]` is the const-ref qualification of the implicit `this` parameter of the generated call functions.
 
-Example usage:
+Example:
 ```cpp
 #include <veg/fn_dyn.hpp>
 
