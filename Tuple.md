@@ -4,6 +4,9 @@
 ```
 ```cpp
 namespace veg {
+template <typename T, usize I>
+using inner_ith = decltype(VEG_DECLVAL(T)[Fix<isize{I}>{}]);
+
 template <typename... Ts>
 struct Tuple { /*...*/ };
 } // namespace veg
@@ -26,6 +29,12 @@ auto main() -> int {
 ```
 
 # Interface
+## Destructor
+```cpp
+Tuple<Ts...>::~Tuple() = default;
+```
+Destroys the inner members
+***
 ## Constructors
 ### Tuple constructor
 ```cpp
@@ -37,12 +46,43 @@ requires(fn_once<Fns, Ts> && ...);
 ```
 Builds a tuple from the provided arguments, or in place by calling the provided functions.
 ***
+### Copy constructor
+```cpp
+explicit Tuple<Ts...>::Tuple(Tuple const&) = default;
+```
+Copies the contained values.
+
+***
+### Move constructor
+```cpp
+Tuple<Ts...>::Tuple(Tuple const&) = default;
+```
+Moves the contained values.
+***
+
+## Assignment
+### Copy Assignment
+```cpp
+auto Tuple<Ts...>::operator=(Tuple const&) -> Tuple& = default;
+```
+Copy assigns the contained values. Deleted for reference types.
+***
+### Move Assignment
+```cpp
+auto Tuple<Ts...>::operator=(Tuple&&) -> Tuple& = default;
+```
+Move assigns the contained values. Deleted for reference types.
+***
+
+## Tuple Interface
+### As reference
 ```cpp
 auto Tuple<Ts...>::as_ref() const& noexcept -> Tuple<Ref<Ts>...>
 auto Tuple<Ts...>::as_mut() & noexcept -> Tuple<Ref<Ts>...>
 ```
 Returns a tuple of [mutable] [references](ref[mut]) to the contained values.
 ***
+### Access
 ```cpp
 template <isize I>
 auto Tuple<Ts...>::operator[](Fix<I>) const& noexcept -> Ts[I] const&
@@ -168,6 +208,22 @@ VEG_ASSERT(tuple::unpack(
 
 ***
 ## For each
+```cpp
+namespace tuple {
+template <typename Fn, typename... Ts>
+void for_each(Tuple<Ts...> tuple, Fn fn) noexcept(nothrow_fn_mut<Fn, void, Ts...>)
+requires fn_mut<Fn, void, Ts...>;
+
+template <typename Fn, typename... Ts>
+void for_each_i(Tuple<Ts...> tuple, Fn fn) noexcept(nothrow_fn_once<inner_ith<Fn&, Is>, void, Ts...>)
+requires fn_once<inner_ith<Fn&, Is>, void, Ts...>;
+} // namespace tuple
+```
 
 ***
 ## Map
+```cpp
+namespace tuple {
+
+} // namespace tuple
+```
