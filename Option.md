@@ -206,3 +206,8 @@ requires (fn_once<Fn, Ret, T> && fn_once<D, Ret>);
 ```
 where `Ret` is `meta::invoke_result_t<Fn, T>`.  
 Returns the result of the stored value when passed to the function, if a value exists. Otherwise, returns the result of second parameter.
+
+# Traits
+
+Implements the [`fmt::Debug<Option<T>>`](Debug) trait: prints the contained value.
+Implements the [`cmp::Ord<Option<T>, Option<U>>`](Compare) trait and `operator==`: compares the contained value. An empty `Option` compares less than a non-empty `Option`.
