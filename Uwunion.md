@@ -257,3 +257,7 @@ auto fn = tuplify(
 VEG_ASSERT(VEG_FWD(v0).visit_i(fn) == 6);
 VEG_ASSERT(VEG_FWD(v1).visit_i(fn) == 12);
 ```
+
+# Traits
+Implements the [`fmt::Debug<Uwunion<Ts...>>`](Debug) trait: prints the active member.  
+Implements the [`cmp::Ord<Uwunion<Ts...>, Uwunion<Us...>>`](Compare) trait and `operator==`: compares the active members if the active index is the same, otherwise compares the indices.  
