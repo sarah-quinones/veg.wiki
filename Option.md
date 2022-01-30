@@ -209,5 +209,5 @@ Returns the result of the stored value when passed to the function, if a value e
 
 # Traits
 
-Implements the [`fmt::Debug<Option<T>>`](Debug) trait: prints the contained value.
+Implements the [`fmt::Debug<Option<T>>`](Debug) trait: prints the contained value.  
 Implements the [`cmp::Ord<Option<T>, Option<U>>`](Compare) trait and `operator==`: compares the contained value. An empty `Option` compares less than a non-empty `Option`.
