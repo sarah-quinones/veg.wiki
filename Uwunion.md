@@ -5,6 +5,9 @@
 
 ```cpp
 namespace veg {
+template <typename T, usize I>
+using inner_ith = decltype(VEG_DECLVAL(T)[Fix<isize{I}>{}]);
+
 template <typename... Ts>
 struct Uwunion { /*...*/ };
 } // namespace veg
@@ -201,7 +204,7 @@ requires (fn_once<inner_ith<Fn, Is>, Rets, Ts> && ...);
 Where `Is = [0, 1, ..., sizeof...(Ts) - 1]`.  
 `map` takes a function object that can be called with any of the union members. Then calls it with the active member to produce another union of all the possible results.
 
-`map_i` takes a tuple-ish of function objects that can be called with any of the union members. Then calls it with the active member to produce another union of all the possible results. This can be used when two `Ts` are equal but different outputs are desired for each one of them.
+`map_i` takes a tuple-ish (anything that has static `operator[]` indexing) of function objects that can be called with any of the union members. Then calls it with the active member to produce another union of all the possible results. This can be used when two `Ts` are equal but different outputs are desired for each one of them.
 
 Example:
 ```cpp
@@ -222,3 +225,34 @@ VEG_ASSERT(VEG_FWD(v1).map_i(fn) == V{1_c, 12});
 ```
 
 ### Visit
+```cpp
+template <typename Fn, typename Ret = meta::coalesce_t<meta::invoke_result_t<Fn, Ts>...>>
+auto Uwunion<Ts...>::visit(Fn fn) && noexcept(nothrow_fn_once<Fn, Ret, Ts> && ...) -> Ret
+requires (fn_once<Fn, Ret, Ts> && ...);
+
+template <typename Fn, typename Ret = meta::coalesce_t<meta::invoke_result_t<inner_ith<Fn, Is>, Ts>...>>
+auto Uwunion<Ts...>::visit_i(Fn fn) && noexcept(nothrow_fn_once<inner_ith<Fn>, Ret, Ts> && ...) -> Ret
+requires (fn_once<Fn, Ret, Ts> && ...);
+```
+Where `Is = [0, 1, ..., sizeof...(Ts) - 1]`.  
+`visit` takes a function object that can be called with any of the union members. Then calls it with the active member to produce the returned value.
+
+`visit_i` takes a tuple-ish (anything that has static `operator[]` indexing) of function objects that can be called with any of the union members. Then calls it with the active member to produce the returned value. This can be used when two `Ts` are equal but different outputs are desired for each one of them.
+
+Example:
+```cpp
+using U = Uwunion<int, float>;
+VEG_ASSERT(U{0_c, 3}.visit([](auto x) { return double(2 * x); }) == 6.0);
+
+using V = Uwunion<int, int>;
+V v0{0_c, 3};
+V v1{1_c, 4};
+
+auto fn = tuplify(
+  [](auto x) { return 2 * x; },
+  [](auto x) { return 3 * x; }
+);
+
+VEG_ASSERT(VEG_FWD(v0).visit_i(fn) == 6);
+VEG_ASSERT(VEG_FWD(v1).visit_i(fn) == 12);
+```
