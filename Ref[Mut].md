@@ -21,7 +21,7 @@ auto mut(T&&) noexcept -> RefMut<remove_cvref_t<T>>;
 
 Lightweight wrapper around a dereferenceable pointer.
 
-Example usage:
+Example:
 ```cpp
 auto x = 3;
 ref(x); // Ref<int>
@@ -44,3 +44,7 @@ auto RefMut<T>::operator*() noexcept -> T&;
 auto RefMut<T>::operator->() noexcept -> T*;
 ```
 Get the inner pointer as a reference.
+
+# Traits
+Implements the [`fmt::Debug<Ref<T>>`](Debug) trait: prints the pointed-to value.  
+Implements the [`cmp::Ord<Ref<T>, Ref<U>>`](Compare) trait and `operator==`: compares the pointed-to values.
