@@ -25,22 +25,6 @@ Lightweight product type. Supports structured bindings.
 # [Uwunion](uwunion)
 `#include <veg/uwunion.hpp>`  
 Lightweight(ish) sum type.  
-Example:
-```cpp
-#include <veg/uwunion.hpp>
-
-using namespace veg;
-auto main() -> int {
-  Uwunion<int, float> u(0_c, 3); // int is the active member
-  u[0_c] = 13;
-  dbg(u); // prints 13
-
-  u.emplace(1_c, 3.5);
-  dbg(u); // prints +3.5000e+00
-
-  u[0_c]; // inactive member access is a runtime error
-}
-```
 
 # [Vec](vec)
 `#include <veg/vec.hpp>`  
