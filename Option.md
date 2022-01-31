@@ -26,8 +26,13 @@ Initializes `*this` in a valueless state.
 
 Example:
 ```cpp
-Option<int> o{none};
-VEG_ASSERT(o.is_none());
+#include <veg/option.hpp>
+
+auto main() -> int {
+  using namespace veg;
+  Option<int> o{none};
+  VEG_ASSERT(o.is_none());
+}
 ```
 ***
 ### Some constructor
@@ -41,9 +46,14 @@ Initializes `*this` with the given value, or by invoking the given function obje
 
 Example:
 ```cpp
-Option<int> o{some, 3};
-VEG_ASSERT(o.is_some());
-VEG_ASSERT(o.contains(ref(3)));
+#include <veg/option.hpp>
+
+auto main() -> int {
+  using namespace veg;
+  Option<int> o{some, 3};
+  VEG_ASSERT(o.is_some());
+  VEG_ASSERT(o.contains(ref(3)));
+}
 ```
 ***
 ### Copy constructor
@@ -87,12 +97,17 @@ requires (eq<T, U>);
 
 Example:
 ```cpp
-auto n = Option<int>{none};
-VEG_ASSERT(n.is_none());
+#include <veg/option.hpp>
 
-auto o = some(3);
-VEG_ASSERT(o.is_some());
-VEG_ASSERT(o.contains(ref(3)));
+auto main() -> int {
+  using namespace veg;
+  auto n = Option<int>{none};
+  VEG_ASSERT(n.is_none());
+
+  auto o = some(3);
+  VEG_ASSERT(o.is_some());
+  VEG_ASSERT(o.contains(ref(3)));
+}
 ```
 ***
 ### Unwrap
@@ -104,8 +119,13 @@ Returns the inner value, `unwrap` panics if `*this` doesn't hold a value, while 
 
 Example:
 ```cpp
-VEG_ASSERT(some(3).unwrap() == 3);
-VEG_ASSERT(some(3).unwrap_unchecked(unsafe) == 3);
+#include <veg/option.hpp>
+
+auto main() -> int {
+  using namespace veg;
+  VEG_ASSERT(some(3).unwrap() == 3);
+  VEG_ASSERT(some(3).unwrap_unchecked(unsafe) == 3);
+}
 ```
 ***
 ### Take
@@ -117,13 +137,18 @@ Leaves `*this` in a `none` state.
 
 Example:
 ```cpp
-Option<int> a = some(3);
-VEG_ASSERT(a.take() == some(3));
-VEG_ASSERT(a.is_none());
+#include <veg/option.hpp>
 
-Option<int> b = none;
-VEG_ASSERT(b.take().is_none());
-VEG_ASSERT(b.is_none());
+auto main() -> int {
+  using namespace veg;
+  Option<int> a = some(3);
+  VEG_ASSERT(a.take() == some(3));
+  VEG_ASSERT(a.is_none());
+
+  Option<int> b = none;
+  VEG_ASSERT(b.take().is_none());
+  VEG_ASSERT(b.is_none());
+}
 ```
 ***
 ### Reset
@@ -134,10 +159,15 @@ Destroys the inner value if it exists, leaving `*this` in a `none` state.
 
 Example:
 ```cpp
-Option<int> a = some(3);
-VEG_ASSERT(a.is_some());
-a.reset();
-VEG_ASSERT(a.is_none());
+#include <veg/option.hpp>
+
+auto main() -> int {
+  using namespace veg;
+  Option<int> a = some(3);
+  VEG_ASSERT(a.is_some());
+  a.reset();
+  VEG_ASSERT(a.is_none());
+}
 ```
 ***
 ### Emplace
@@ -152,15 +182,20 @@ auto Option<T>::emplace(T value) noexcept(nothrow_movable<T>) -> T&;
 
 Example:
 ```cpp
-Option<int> a = none;
-VEG_ASSERT(a.is_none());
-a.emplace(3);
-VEG_ASSERT(a.is_some());
-VEG_ASSERT(a.contains(ref(3)));
+#include <veg/option.hpp>
 
-a.emplace_with([&](){ return 4; });
-VEG_ASSERT(a.is_some());
-VEG_ASSERT(a.contains(ref(4)));
+auto main() -> int {
+  using namespace veg;
+  Option<int> a = none;
+  VEG_ASSERT(a.is_none());
+  a.emplace(3);
+  VEG_ASSERT(a.is_some());
+  VEG_ASSERT(a.contains(ref(3)));
+
+  a.emplace_with([&](){ return 4; });
+  VEG_ASSERT(a.is_some());
+  VEG_ASSERT(a.contains(ref(4)));
+}
 ```
 ***
 ### As ref/mut
