@@ -211,19 +211,58 @@ VEG_ASSERT(tuple::unpack(
 ```cpp
 namespace tuple {
 template <typename Fn, typename... Ts>
-void for_each(Tuple<Ts...> tuple, Fn fn) noexcept(nothrow_fn_mut<Fn, void, Ts...>)
-requires fn_mut<Fn, void, Ts...>;
+void for_each(Tuple<Ts...> tuple, Fn fn) noexcept(nothrow_fn_mut<Fn, void, Ts> && ...)
+requires (fn_mut<Fn, void, Ts> && ...);
 
-template <typename Fn, typename... Ts>
-void for_each_i(Tuple<Ts...> tuple, Fn fn) noexcept(nothrow_fn_once<inner_ith<Fn&, Is>, void, Ts...>)
-requires fn_once<inner_ith<Fn&, Is>, void, Ts...>;
+template <typename Fn, typename... Ts, usize... Is = [0, ..., sizeof...(Ts) - 1]>
+void for_each_i(Tuple<Ts...> tuple, Fn fn) noexcept(nothrow_fn_once<inner_ith<Fn&, Is>, void, Ts> && ...)
+requires (fn_once<inner_ith<Fn&, Is>, void, Ts> && ...);
 } // namespace tuple
+```
+Call the provided function (or tuple-ish of functions) for each element in the tuple.
+
+Example:
+```cpp
+auto t = tuplify(1, 3.5);
+
+auto print = [](auto a) { return dbg(a); };
+tuple::for_each(t.as_ref(), print);
+
+auto times_x_in_place = tuplify(
+  [](RefMut<int> a) { (*a) *= 4; },
+  [](RefMut<double> a) { (*a) *= 6; }
+);
+
+tuple::for_each_i(t.as_mut(), times_x_in_place);
+VEG_ASSERT(t == tuplify(4, 21));
 ```
 
 ***
 ## Map
 ```cpp
 namespace tuple {
+template <typename Fn, typename... Ts, typename... Rets = meta::invoke_result_t<Fn&, Ts>...>
+auto map(Tuple<Ts...> tuple, Fn fn) noexcept(nothrow_fn_mut<Fn, void, Ts> && ...) -> Tuple<Rets...>
+requires (fn_mut<Fn, Rets, Ts> && ...);
 
+template <typename Fn, typename... Ts, usize... Is = [0, ..., sizeof...(Ts) - 1], typename... Rets = meta::invoke_result_t<inner_ith<Fn&, Is>, Ts>...>
+void for_each_i(Tuple<Ts...> tuple, Fn fn) noexcept(nothrow_fn_once<inner_ith<Fn&, Is>, Rets, Ts> && ...)
+requires (fn_once<inner_ith<Fn&, Is>, Rets, Ts> && ...);
 } // namespace tuple
+```
+Call the provided function (or tuple-ish of functions) for each element in the tuple and get the result.
+
+Example:
+```cpp
+auto t = tuplify(1, 3.5);
+
+auto times_2 = [](auto a) { return 2 * (*a); };
+VEG_ASSERT(tuple::map(t.as_ref(), times_2) == tuplify(2, 7.0));
+
+auto times_x = tuplify(
+  [](Ref<int> a) { return 4 * (*a); },
+  [](Ref<double> a) { return 6 * (*a); }
+);
+
+VEG_ASSERT(tuple::map_i(t.as_ref(), times_x) == tuplify(4, 21));
 ```
