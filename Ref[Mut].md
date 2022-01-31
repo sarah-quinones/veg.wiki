@@ -23,9 +23,14 @@ Lightweight wrapper around a dereferenceable pointer.
 
 Example:
 ```cpp
-auto x = 3;
-ref(x); // Ref<int>
-mut(x); // RefMut<int>
+#include <veg/ref.hpp>
+
+auto main() -> int {
+  using namespace veg;
+  auto x = 3;
+  ref(x); // Ref<int>
+  mut(x); // RefMut<int>
+}
 ```
 
 # Interface
