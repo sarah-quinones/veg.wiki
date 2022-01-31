@@ -28,7 +28,7 @@ auto main() -> int {
   u.emplace(1_c, 3.5);
   dbg(u); // prints +3.5000e+00
 
-  u[0_c]; // inactive member access is a runtime error
+  unused(u[0_c]); // inactive member access is a runtime error
 }
 ```
 
@@ -61,18 +61,23 @@ Builds an Uwunion with the provided argument as the I-th member. Or by construct
 
 Example:
 ```cpp
-using U = Uwunion<int, float>;
-U u0{0_c, 3};
-U u1{Tag<int>{}, 3};
-VEG_ASSERT(u0.index() == 0);
-VEG_ASSERT(u1.index() == 0);
-VEG_ASSERT(u0 == u1);
+#include <veg/uwunion.hpp>
 
-U u2{1_c, 1.5F};
-U u3{Tag<float>{}, 1.5F};
-VEG_ASSERT(u2.index() == 1);
-VEG_ASSERT(u3.index() == 1);
-VEG_ASSERT(u2 == u3);
+using namespace veg;
+auto main() -> int {
+  using U = Uwunion<int, float>;
+  U u0{0_c, 3};
+  U u1{Tag<int>{}, 3};
+  VEG_ASSERT(u0.index() == 0);
+  VEG_ASSERT(u1.index() == 0);
+  VEG_ASSERT(u0 == u1);
+
+  U u2{1_c, 1.5F};
+  U u3{Tag<float>{}, 1.5F};
+  VEG_ASSERT(u2.index() == 1);
+  VEG_ASSERT(u3.index() == 1);
+  VEG_ASSERT(u2 == u3);
+}
 ```
 ***
 ### Copy Constructor
@@ -119,10 +124,14 @@ Returns the index of the active member.
 
 Example:
 ```cpp
-using U = Uwunion<int, float>;
-U u{0_c, 3};
-VEG_ASSERT(u.index() == 0);
-VEG_ASSERT(u.holds(Tag<int>{}));
+#include <veg/uwunion.hpp>
+
+using namespace veg;
+auto main() -> int {
+  using U = Uwunion<int, float>; U u{0_c, 3};
+  VEG_ASSERT(u.index() == 0);
+  VEG_ASSERT(u.holds(Tag<int>{}));
+}
 ```
 
 ### Access
@@ -161,12 +170,17 @@ Access the I-th union member or a [mutable] [reference](ref[mut]) to it. If the 
 
 Example:
 ```cpp
-using U = Uwunion<int, float>;
-U u{0_c, 3};
-VEG_ASSERT(u[0_c] == 3);
+#include <veg/uwunion.hpp>
 
-u[Tag<int>{}] = 4;
-VEG_ASSERT(u[0_c] == 4);
+auto main() -> int {
+  using namespace veg;
+  using U = Uwunion<int, float>;
+  U u{0_c, 3};
+  VEG_ASSERT(u[0_c] == 3);
+
+  u[Tag<int>{}] = 4;
+  VEG_ASSERT(u[0_c] == 4);
+}
 ```
 
 ### Emplace
@@ -184,12 +198,17 @@ Returns a mutable reference to the constructed value.
 
 Example:
 ```cpp
-using U = Uwunion<int, float>;
-U u{0_c, 3};
-VEG_ASSERT(u[0_c] == 3);
+#include <veg/uwunion.hpp>
 
-u.emplace(1_c, 1.5F)
-VEG_ASSERT(u[1_c] == 1.5F);
+auto main() -> int {
+  using namespace veg;
+  using U = Uwunion<int, float>;
+  U u{0_c, 3};
+  VEG_ASSERT(u[0_c] == 3);
+
+  u.emplace(1_c, 1.5F);
+  VEG_ASSERT(u[1_c] == 1.5F);
+}
 ```
 ### Map
 ```cpp
@@ -208,20 +227,27 @@ Where `Is = [0, 1, ..., sizeof...(Ts) - 1]`.
 
 Example:
 ```cpp
-using U = Uwunion<int, float>;
-VEG_ASSERT(U{0_c, 3}.map([](auto x) { return 2 * x; }) == U{0_c, 6});
+#include <veg/uwunion.hpp>
+#include <veg/tuple.hpp>
 
-using V = Uwunion<int, int>;
-V v0{0_c, 3};
-V v1{1_c, 4};
+auto main() -> int {
+  using namespace veg;
+  using U = Uwunion<int, float>;
+  VEG_ASSERT(U{0_c, 3}.map([](auto x) { return 2 * x; }) == U{0_c, 6});
 
-auto fn = tuplify(
-  [](auto x) { return 2 * x; },
-  [](auto x) { return 3 * x; }
-);
+  using V = Uwunion<int, int>;
+  V v0{0_c, 3};
+  V v1{1_c, 4};
 
-VEG_ASSERT(VEG_FWD(v0).map_i(fn) == V{0_c, 6});
-VEG_ASSERT(VEG_FWD(v1).map_i(fn) == V{1_c, 12});
+  auto fn = tuplify(
+    [](auto x) { return 2 * x; },
+    [](auto x) { return 3 * x; }
+  );
+  using F = decltype(fn);
+
+  VEG_ASSERT(VEG_FWD(v0).map_i(F(fn)) == V{0_c, 6});
+  VEG_ASSERT(VEG_FWD(v1).map_i(F(fn)) == V{1_c, 12});
+}
 ```
 
 ### Visit
@@ -242,20 +268,27 @@ Where `Is = [0, 1, ..., sizeof...(Ts) - 1]`.
 
 Example:
 ```cpp
-using U = Uwunion<int, float>;
-VEG_ASSERT(U{0_c, 3}.visit([](auto x) { return double(2 * x); }) == 6.0);
+#include <veg/uwunion.hpp>
+#include <veg/tuple.hpp>
 
-using V = Uwunion<int, int>;
-V v0{0_c, 3};
-V v1{1_c, 4};
+auto main() -> int {
+  using namespace veg;
+  using U = Uwunion<int, float>;
+  VEG_ASSERT(U{0_c, 3}.visit([](auto x) { return double(2 * x); }) == 6.0);
 
-auto fn = tuplify(
-  [](auto x) { return 2 * x; },
-  [](auto x) { return 3 * x; }
-);
+  using V = Uwunion<int, int>;
+  V v0{0_c, 3};
+  V v1{1_c, 4};
 
-VEG_ASSERT(VEG_FWD(v0).visit_i(fn) == 6);
-VEG_ASSERT(VEG_FWD(v1).visit_i(fn) == 12);
+  auto fn = tuplify(
+    [](auto x) { return 2 * x; },
+    [](auto x) { return 3 * x; }
+  );
+  using F = decltype(fn);
+
+  VEG_ASSERT(VEG_FWD(v0).visit_i(F(fn)) == 6);
+  VEG_ASSERT(VEG_FWD(v1).visit_i(F(fn)) == 12);
+}
 ```
 
 # Traits
