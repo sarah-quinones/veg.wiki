@@ -48,20 +48,25 @@ Builds a box from an allocator and a null pointer or a pointer to an allocated o
 
 Example:
 ```cpp
-// create an instance of our allocator
-auto alloc = mem::SystemAlloc{};
-// allocate memory for the data
-auto ptr = mem::Alloc<mem::SystemAlloc>::alloc(
-  mut(alloc),
-  mem::Layout{sizeof(int), alignof(int)}
-).data;
-// emplace object in the allocated memory
-mem::construct_at(ptr, 3);
+#include <veg/box.hpp>
 
-// move it all inside a Box
-auto b = Box<int>{unsafe, from_raw_parts, VEG_FWD(alloc), ptr};
-VEG_ASSERT(b.ptr() == ptr);
-VEG_ASSERT(*b == 3);
+auto main() -> int {
+  using namespace veg;
+  // create an instance of our allocator
+  auto alloc = mem::SystemAlloc{};
+  // allocate memory for the data
+  auto ptr = mem::Alloc<mem::SystemAlloc>::alloc(
+    mut(alloc),
+    mem::Layout{sizeof(int), alignof(int)}
+  ).data;
+  // emplace object in the allocated memory
+  mem::construct_at(ptr, 3);
+
+  // move it all inside a Box
+  auto b = Box<int>{unsafe, from_raw_parts, VEG_FWD(alloc), ptr};
+  VEG_ASSERT(b.ptr() == ptr);
+  VEG_ASSERT(*b == 3);
+}
 ```
 ***
 ### Default constructor
@@ -73,8 +78,13 @@ Builds a box from a default constructed allocator and a null pointer.
 
 Example:
 ```cpp
-auto b = Box<int>{};
-VEG_ASSERT(b.ptr() == nullptr);
+#include <veg/box.hpp>
+
+auto main() -> int {
+  using namespace veg;
+  auto b = Box<int>{};
+  VEG_ASSERT(b.ptr() == nullptr);
+}
 ```
 ***
 ### Alloc constructor
@@ -86,8 +96,13 @@ Builds a box from an allocator and a null pointer.
 
 Example:
 ```cpp
-auto b = Box<int>{from_alloc, mem::SystemAlloc{}};
-VEG_ASSERT(b.ptr() == nullptr);
+#include <veg/box.hpp>
+
+auto main() -> int {
+  using namespace veg;
+  auto b = Box<int>{from_alloc, mem::SystemAlloc{}};
+  VEG_ASSERT(b.ptr() == nullptr);
+}
 ```
 ***
 ### Alloc and value constructor
@@ -99,9 +114,14 @@ Builds a box from an allocator and a value. `alloc` is used to allocate the memo
 
 Example:
 ```cpp
-auto b = Box<int>{from_alloc_and_value, mem::SystemAlloc{}, 3};
-VEG_ASSERT(b.ptr() != nullptr);
-VEG_ASSERT(*b == 3);
+#include <veg/box.hpp>
+
+auto main() -> int {
+  using namespace veg;
+  auto b = Box<int>{from_alloc_and_value, mem::SystemAlloc{}, 3};
+  VEG_ASSERT(b.ptr() != nullptr);
+  VEG_ASSERT(*b == 3);
+}
 ```
 ***
 ### Copy constructor
@@ -168,7 +188,7 @@ auto operator*() noexcept -> T&;
 Returns the [mutable] stored pointer.
 For the `operator*` and `operator->` overloads, the program panics if the pointer is null.
 
-# Helpers
+# Helper free functions
 ```cpp
 template <typename T, typename A>
 auto box_with_alloc(A alloc, T val) noexcept(alloc::nothrow_alloc<A> && nothrow_movable<T>) -> Box<T, A>
@@ -188,5 +208,4 @@ Uses the alloc and value constructor and forwards the argument, with a default c
 
 # Traits
 Implements the [`fmt::Debug<Box<T, A>>`](Debug) trait: prints the contained value.  
-Implements the [`cmp::Ord<Box<T, A0>, Box<U, A1>>`](Compare) trait: compares the contained value. An empty `Box` compares less than a non-empty `Box`.  
-Implements the `==` comparison operator.
+Implements the [`cmp::Ord<Box<T, A0>, Box<U, A1>>`](Compare) trait and `operator==`: compares the contained value. An empty `Box` compares less than a non-empty `Box`.  
