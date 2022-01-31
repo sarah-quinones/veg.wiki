@@ -13,7 +13,7 @@ struct Tuple { /*...*/ };
 ```
 A lightweight tuple type with `operator[]` access notation and support for structured bindings (since C++17).
 
-Example:  
+Example:
 ```cpp
 #include <veg/tuple.hpp>
 
@@ -113,6 +113,7 @@ Returns a tuple of the given arguments.
 Example:
 ```cpp
 #include <veg/tuple.hpp>
+#include <veg/util/assert.hpp>
 
 auto main() -> int {
   using namespace veg;
@@ -136,6 +137,7 @@ Returns a tuple created by calling the given functions.
 Example:
 ```cpp
 #include <veg/tuple.hpp>
+#include <veg/util/assert.hpp>
 
 auto main() -> int {
   using namespace veg;
@@ -164,6 +166,7 @@ Returns a tuple of tuples, whose Ith element is a tuple containing the Ith eleme
 Example:
 ```cpp
 #include <veg/tuple.hpp>
+#include <veg/util/assert.hpp>
 
 auto main() -> int {
   using namespace veg;
@@ -195,6 +198,7 @@ Returns a tuple that contains the elements of the first tuple, followed by the e
 Example:
 ```cpp
 #include <veg/tuple.hpp>
+#include <veg/util/assert.hpp>
 
 auto main() -> int {
   using namespace veg;
@@ -220,10 +224,11 @@ Returns `VEG_FWD(fn)(VEG_FWD(tuple.0), VEG_FWD(tuple.1), ...)`.
 Example:
 ```cpp
 #include <veg/tuple.hpp>
+#include <veg/util/assert.hpp>
 
 auto main() -> int {
   using namespace veg;
-  auto t = tuplify(2, 5):
+  auto t = tuplify(2, 5);
   VEG_ASSERT(tuple::unpack(
     VEG_FWD(t),
     [](auto a, auto b) { return a + b; }
@@ -249,12 +254,13 @@ Call the provided function (or tuple-ish of functions) for each element in the t
 Example:
 ```cpp
 #include <veg/tuple.hpp>
+#include <veg/util/assert.hpp>
 
 auto main() -> int {
   using namespace veg;
   auto t = tuplify(1, 3.5);
 
-  auto print = [](auto a) { return dbg(a); };
+  auto print = [](auto a) { dbg(a); };
   tuple::for_each(t.as_ref(), print);
 
   auto times_x_in_place = tuplify(
@@ -262,7 +268,7 @@ auto main() -> int {
     [](RefMut<double> a) { (*a) *= 6; }
   );
 
-  tuple::for_each_i(t.as_mut(), times_x_in_place);
+  tuple::for_each_i(t.as_mut(), VEG_FWD(times_x_in_place));
   VEG_ASSERT(t == tuplify(4, 21));
 }
 ```
@@ -285,6 +291,7 @@ Call the provided function (or tuple-ish of functions) for each element in the t
 Example:
 ```cpp
 #include <veg/tuple.hpp>
+#include <veg/util/assert.hpp>
 
 auto main() -> int {
   using namespace veg;
@@ -298,6 +305,6 @@ auto main() -> int {
     [](Ref<double> a) { return 6 * (*a); }
   );
 
-  VEG_ASSERT(tuple::map_i(t.as_ref(), times_x) == tuplify(4, 21));
+  VEG_ASSERT((tuple::map_i(t.as_ref(), VEG_FWD(times_x))) == tuplify(4, 21));
 }
 ```
