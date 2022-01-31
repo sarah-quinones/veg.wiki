@@ -112,9 +112,14 @@ Returns a tuple of the given arguments.
 
 Example:
 ```cpp
-Tuple<int, float> t0{tuplify, 1, 2.5F};
-auto t1 = tuplify(1, 2.5F);
-VEG_ASSERT(t0 == t1);
+#include <veg/tuple.hpp>
+
+auto main() -> int {
+  using namespace veg;
+  Tuple<int, float> t0{tuplify, 1, 2.5F};
+  auto t1 = tuplify(1, 2.5F);
+  VEG_ASSERT(t0 == t1);
+}
 ```
 
 ***
@@ -130,12 +135,17 @@ Returns a tuple created by calling the given functions.
 
 Example:
 ```cpp
-Tuple<int, float> t0{tuplify, 1, 2.5F};
-auto t1 = tuple::with(
-  [](){ return 1; },
-  [](){ return 2.5F; }
-);
-VEG_ASSERT(t0 == t1);
+#include <veg/tuple.hpp>
+
+auto main() -> int {
+  using namespace veg;
+  Tuple<int, float> t0{tuplify, 1, 2.5F};
+  auto t1 = tuple::with(
+    [](){ return 1; },
+    [](){ return 2.5F; }
+  );
+  VEG_ASSERT(t0 == t1);
+}
 ```
 
 ***
@@ -153,15 +163,20 @@ Returns a tuple of tuples, whose Ith element is a tuple containing the Ith eleme
 
 Example:
 ```cpp
-auto t0 = tuplify(1, 2, 3);
-auto t1 = tuplify(4, 5, 6);
+#include <veg/tuple.hpp>
 
-auto t_zipped = tuple::zip(VEG_FWD(t0), VEG_FWD(t1));
-VEG_ASSERT(t_zipped == tuplify(
-  tuplify(1, 4),
-  tuplify(2, 5),
-  tuplify(3, 6)
-));
+auto main() -> int {
+  using namespace veg;
+  auto t0 = tuplify(1, 2, 3);
+  auto t1 = tuplify(4, 5, 6);
+
+  auto t_zipped = tuple::zip(VEG_FWD(t0), VEG_FWD(t1));
+  VEG_ASSERT(t_zipped == tuplify(
+    tuplify(1, 4),
+    tuplify(2, 5),
+    tuplify(3, 6)
+  ));
+}
 ```
 
 ***
@@ -179,11 +194,16 @@ Returns a tuple that contains the elements of the first tuple, followed by the e
 
 Example:
 ```cpp
-auto t0 = tuplify(1, 2, 3);
-auto t1 = tuplify(4, 5, 6);
+#include <veg/tuple.hpp>
 
-auto t_catted = tuple::cat(VEG_FWD(t0), VEG_FWD(t1));
-VEG_ASSERT(t_catted == tuplify(1, 2, 3, 4, 5, 6));
+auto main() -> int {
+  using namespace veg;
+  auto t0 = tuplify(1, 2, 3);
+  auto t1 = tuplify(4, 5, 6);
+
+  auto t_catted = tuple::cat(VEG_FWD(t0), VEG_FWD(t1));
+  VEG_ASSERT(t_catted == tuplify(1, 2, 3, 4, 5, 6));
+}
 ```
 
 ***
@@ -199,11 +219,16 @@ Returns `VEG_FWD(fn)(VEG_FWD(tuple.0), VEG_FWD(tuple.1), ...)`.
 
 Example:
 ```cpp
-auto t = tuplify(2, 5):
-VEG_ASSERT(tuple::unpack(
-  VEG_FWD(t),
-  [](auto a, auto b) { return a + b; }
-) == 7);
+#include <veg/tuple.hpp>
+
+auto main() -> int {
+  using namespace veg;
+  auto t = tuplify(2, 5):
+  VEG_ASSERT(tuple::unpack(
+    VEG_FWD(t),
+    [](auto a, auto b) { return a + b; }
+  ) == 7);
+}
 ```
 
 ***
@@ -223,18 +248,23 @@ Call the provided function (or tuple-ish of functions) for each element in the t
 
 Example:
 ```cpp
-auto t = tuplify(1, 3.5);
+#include <veg/tuple.hpp>
 
-auto print = [](auto a) { return dbg(a); };
-tuple::for_each(t.as_ref(), print);
+auto main() -> int {
+  using namespace veg;
+  auto t = tuplify(1, 3.5);
 
-auto times_x_in_place = tuplify(
-  [](RefMut<int> a) { (*a) *= 4; },
-  [](RefMut<double> a) { (*a) *= 6; }
-);
+  auto print = [](auto a) { return dbg(a); };
+  tuple::for_each(t.as_ref(), print);
 
-tuple::for_each_i(t.as_mut(), times_x_in_place);
-VEG_ASSERT(t == tuplify(4, 21));
+  auto times_x_in_place = tuplify(
+    [](RefMut<int> a) { (*a) *= 4; },
+    [](RefMut<double> a) { (*a) *= 6; }
+  );
+
+  tuple::for_each_i(t.as_mut(), times_x_in_place);
+  VEG_ASSERT(t == tuplify(4, 21));
+}
 ```
 
 ***
@@ -254,15 +284,20 @@ Call the provided function (or tuple-ish of functions) for each element in the t
 
 Example:
 ```cpp
-auto t = tuplify(1, 3.5);
+#include <veg/tuple.hpp>
 
-auto times_2 = [](auto a) { return 2 * (*a); };
-VEG_ASSERT(tuple::map(t.as_ref(), times_2) == tuplify(2, 7.0));
+auto main() -> int {
+  using namespace veg;
+  auto t = tuplify(1, 3.5);
 
-auto times_x = tuplify(
-  [](Ref<int> a) { return 4 * (*a); },
-  [](Ref<double> a) { return 6 * (*a); }
-);
+  auto times_2 = [](auto a) { return 2 * (*a); };
+  VEG_ASSERT(tuple::map(t.as_ref(), times_2) == tuplify(2, 7.0));
 
-VEG_ASSERT(tuple::map_i(t.as_ref(), times_x) == tuplify(4, 21));
+  auto times_x = tuplify(
+    [](Ref<int> a) { return 4 * (*a); },
+    [](Ref<double> a) { return 6 * (*a); }
+  );
+
+  VEG_ASSERT(tuple::map_i(t.as_ref(), times_x) == tuplify(4, 21));
+}
 ```
