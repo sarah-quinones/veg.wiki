@@ -84,4 +84,4 @@ Get two slices, the first one from the beginning of `*this` until the given inde
 
 # Traits
 Implements the [`fmt::Dbg<Slice[Mut]<T>>`](Debug) trait: prints the pointed-to values.  
-Implements the [`cmp::Ord<Slice[Mut]<T>, Slice[Mut]<U>>`](Debug) trait and `operator==`: compares the pointed-to values lexicographically.
+Implements the [`cmp::Ord<Slice[Mut]<T>, Slice[Mut]<U>>`](Compare) trait and `operator==`: compares the pointed-to values lexicographically.
