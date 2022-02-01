@@ -24,7 +24,7 @@ struct FnDyn { /*...*/ };
 ```
 This header provides type erased view and owning function types. These may be used with one or more signatures. The owning version takes an allocator as a template parameter. The type erased objects hold a pointer to the data, and another one to the vtable of function pointers. They additionally define a type alias `VTable`, which is implementation defined.
 
-They take a function object, or a tuple-ish of function objects (by using the call operator on the result of the indexing operator, i.e., `f[Fix<I>{}](args...)`) that respectively satisfy the given signatures.
+They take a function object that has a call overload set, or a tuple-ish of function objects (by using the call operator on the result of the indexing operator, i.e., `f[Fix<I>{}](args...)`) that respectively satisfy the given signatures.
 
 A valid signature must match `fn::NoThrowIf<B, auto (Args...) [const&|&|&&] -> Ret>`.  
 `FnRefDyn` only takes in `const&` signatures, and `FnMutDyn` only takes `const&` and `&` signatures.  
