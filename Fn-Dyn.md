@@ -63,7 +63,7 @@ auto main() -> int {
   using FnRef = fn::FnRefDyn<
       fn::MayThrow<int(int) const&>,
       fn::MayThrow<float(float) const&>>;
-  FnRef f{from, ref(t)};
+  FnRef f{from_i, ref(t)};
 
   dbg(f(3));    // prints 6
   dbg(f(6.0F)); // prints 18.0F
