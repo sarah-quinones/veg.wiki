@@ -33,6 +33,27 @@ The trailing `[const&|&|&&]` is the const-ref qualification of the implicit `thi
 Example:
 ```cpp
 #include <veg/fn_dyn.hpp>
+#include <veg/functional/overload.hpp>
+
+using namespace veg;
+auto main() -> int {
+  using MyFn = fn::FnRefDyn<
+    fn::MayThrow<int(int) const&>,
+    fn::MayThrow<float(float) const&>>;
+
+  auto t = fn::overload( //
+      [](int i) { return 2 * i; },
+      [](float f) { return 3 * f; });
+
+  MyFn f{from, ref(t)};
+
+  dbg(f(3));    // prints 6
+  dbg(f(6.0F)); // prints 18.0F
+}
+```
+Alternatively:
+```cpp
+#include <veg/fn_dyn.hpp>
 
 using namespace veg;
 auto main() -> int {
