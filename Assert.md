@@ -4,8 +4,8 @@
 #include <veg/util/assert.hpp>
 ```
 ```cpp
-#define VEG_ASSERT(Cond) /* ... */
-#define VEG_EXPECT(Cond) /* ... */
+#define VEG_ASSERT(...) /* ... */
+#define VEG_EXPECT(...) /* ... */
 #define VEG_ASSERT_ALL_OF(...) /* ... */
 #define VEG_EXPECT_ALL_OF(...) /* ... */
 
@@ -26,10 +26,10 @@
 
 ### Assert
 ```cpp
-#define VEG_ASSERT(Cond) /* ... */
-#define VEG_EXPECT(Cond) /* ... */
+#define VEG_ASSERT(...) /* ... */
+#define VEG_EXPECT(...) /* ... */
 ```
-Check that the condition holds. If the condition is of the form `a OP b` where `OP` is a comparison operator, `a` and `b` are printed if the condition fails.
+Check that a condition holds. If the condition is of the form `a OP b` where `OP` is a comparison operator, `a` and `b` are printed if the condition fails.
 
 Example:
 ```cpp
