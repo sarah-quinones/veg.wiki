@@ -22,7 +22,8 @@
 #endif
 ```
 
-`ASSERT` and `EXPECT` macros for precondition checks and debugging. The `ASSERT` variants terminate on error, while the `EXPECT` variants print an error message and resume execution.
+`ASSERT` and `EXPECT` macros for precondition checks and debugging. The `ASSERT` variants terminate on error, while the `EXPECT` variants print an error message and resume execution.  
+When asserting a comparison operator, tries to print the operands of the comparison using the [`fmt::Debug`](Debug) trait.
 
 ### Assert
 ```cpp
