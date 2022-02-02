@@ -38,4 +38,4 @@ Tools for low level memory management, as well as `veg`'s allocator interface.
 
 # [Type traits](Type-traits)
 `#include <veg/type_traits/...>`  
-Concept-like type traits.
+Concept emulation and concept-like type traits.
